@@ -9,4 +9,10 @@ kotlin {
             isStatic = true
         }
     }
+
+    sourceSets {
+        commonMain.dependencies {
+            implementation(projects.core.designsystem)
+        }
+    }
 }
