@@ -139,4 +139,15 @@
     <string name="invite_whatsapp">WhatsApp</string>
     <string name="invite_share_text">Barakat’га кириш коди: %1$s</string>
     <string name="invite_done">Тайёр</string>
+    <string name="ready_title">%1$s — ҳаммаси тайёр</string>
+    <string name="ready_hint">Биринчи савдо ёки ишлаб чиқаришни киритинг — Barakat бугунги фойдани дарҳол ҳисоблайди.</string>
+    <string name="ready_recipes">Рецептлар ва хизматлар: %1$d</string>
+    <string name="ready_expenses">Доимий харажатлар: %1$d</string>
+    <string name="ready_workers">Ишчилар: %1$d</string>
+    <string name="ready_first_sale">Биринчи савдо</string>
+    <string name="ready_home">Бош экранга</string>
+    <plurals name="ready_stock">
+        <item quantity="one">Омбор: %1$d та позиция</item>
+        <item quantity="other">Омбор: %1$d та позиция</item>
+    </plurals>
 </resources>

@@ -13,10 +13,11 @@ internal data class MembershipDto(
     @SerialName("businesses") val business: BusinessDto,
 ) {
     @Serializable
-    data class BusinessDto(val type: String)
+    data class BusinessDto(val type: String, val name: String)
 
     fun toMembership() = Membership(
         businessId = businessId,
+        businessName = business.name,
         role = if (role == "owner") Role.Owner else Role.Worker,
         businessType = when (business.type) {
             "service" -> BusinessType.Service
@@ -26,6 +27,6 @@ internal data class MembershipDto(
     )
 
     companion object {
-        const val COLUMNS = "business_id, role, businesses(type)"
+        const val COLUMNS = "business_id, role, businesses(type, name)"
     }
 }

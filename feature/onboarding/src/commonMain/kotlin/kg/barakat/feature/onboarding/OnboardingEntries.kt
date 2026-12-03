@@ -10,6 +10,7 @@ import kg.barakat.feature.onboarding.expenses.ExpensesRoute
 import kg.barakat.feature.onboarding.invite.InviteRoute
 import kg.barakat.feature.onboarding.items.ItemsRoute
 import kg.barakat.feature.onboarding.recipe.RecipeMode
+import kg.barakat.feature.onboarding.ready.ReadyRoute
 import kg.barakat.feature.onboarding.recipe.RecipeRoute
 import kg.barakat.feature.onboarding.language.LanguageRoute
 import kg.barakat.feature.onboarding.login.LoginRoute
@@ -31,7 +32,7 @@ internal class OnboardingEntries : FeatureEntries {
         entry<OnboardingRoute.Service> { RecipeRoute(RecipeMode.Service) }
         entry<OnboardingRoute.Expenses> { ExpensesRoute() }
         entry<OnboardingRoute.Invite> { InviteRoute() }
-        entry<OnboardingRoute.Ready> { ScreenStub("O9") }
+        entry<OnboardingRoute.Ready> { ReadyRoute() }
         entry<OnboardingRoute.WorkerLogin> { ScreenStub("W0") }
     }
 }

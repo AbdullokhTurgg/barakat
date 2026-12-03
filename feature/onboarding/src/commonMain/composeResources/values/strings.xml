@@ -164,4 +164,17 @@
     <string name="invite_whatsapp">WhatsApp</string>
     <string name="invite_share_text">Код для входа в Barakat: %1$s</string>
     <string name="invite_done">Готово</string>
+    <string name="ready_title">%1$s — всё готово</string>
+    <string name="ready_hint">Внесите первую продажу или выпуск — и Barakat сразу посчитает прибыль за сегодня.</string>
+    <string name="ready_recipes">Рецепты и услуги: %1$d</string>
+    <string name="ready_expenses">Постоянные расходы: %1$d</string>
+    <string name="ready_workers">Работники: %1$d</string>
+    <string name="ready_first_sale">Первая продажа</string>
+    <string name="ready_home">На главный экран</string>
+    <plurals name="ready_stock">
+        <item quantity="one">Склад: %1$d позиция</item>
+        <item quantity="few">Склад: %1$d позиции</item>
+        <item quantity="many">Склад: %1$d позиций</item>
+        <item quantity="other">Склад: %1$d позиции</item>
+    </plurals>
 </resources>

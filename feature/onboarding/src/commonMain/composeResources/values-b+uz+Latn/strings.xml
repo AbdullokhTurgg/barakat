@@ -139,4 +139,15 @@
     <string name="invite_whatsapp">WhatsApp</string>
     <string name="invite_share_text">Barakat’ga kirish kodi: %1$s</string>
     <string name="invite_done">Tayyor</string>
+    <string name="ready_title">%1$s — hammasi tayyor</string>
+    <string name="ready_hint">Birinchi savdo yoki ishlab chiqarishni kiriting — Barakat bugungi foydani darhol hisoblaydi.</string>
+    <string name="ready_recipes">Retseptlar va xizmatlar: %1$d</string>
+    <string name="ready_expenses">Doimiy xarajatlar: %1$d</string>
+    <string name="ready_workers">Ishchilar: %1$d</string>
+    <string name="ready_first_sale">Birinchi savdo</string>
+    <string name="ready_home">Bosh ekranga</string>
+    <plurals name="ready_stock">
+        <item quantity="one">Ombor: %1$d ta pozitsiya</item>
+        <item quantity="other">Ombor: %1$d ta pozitsiya</item>
+    </plurals>
 </resources>
