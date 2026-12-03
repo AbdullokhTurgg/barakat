@@ -3,6 +3,7 @@ package kg.barakat.core.data.business
 import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.auth.auth
 import io.github.jan.supabase.postgrest.postgrest
+import kg.barakat.core.data.membership.MembershipRepository
 import kg.barakat.core.model.BusinessType
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.contentOrNull
@@ -13,6 +14,7 @@ import org.koin.core.annotation.Single
 @Single(binds = [BusinessRepository::class])
 internal class SupabaseBusinessRepository(
     private val client: SupabaseClient,
+    private val memberships: MembershipRepository,
 ) : BusinessRepository {
 
     override suspend fun create(name: String, city: String, type: BusinessType): Result<String> =
@@ -24,6 +26,7 @@ internal class SupabaseBusinessRepository(
                 put("p_owner_name", ownerName())
             }
             client.postgrest.rpc("create_business", params).decodeAs<String>()
+                .also { memberships.current(refresh = true) }
         }
 
     private fun ownerName(): String? {

@@ -1,4 +1,4 @@
-package kg.barakat.core.auth.session
+package kg.barakat.core.data.membership
 
 import kg.barakat.core.model.BusinessType
 import kg.barakat.core.model.Membership
