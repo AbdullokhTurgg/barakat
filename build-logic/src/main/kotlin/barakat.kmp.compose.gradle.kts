@@ -26,3 +26,7 @@ kotlin {
         }
     }
 }
+
+dependencies {
+    "androidRuntimeClasspath"(libs.library("compose-ui-tooling"))
+}
