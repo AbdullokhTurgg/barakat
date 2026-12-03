@@ -3,6 +3,7 @@ package kg.barakat.core.navigation
 import kotlinx.serialization.Serializable
 
 sealed interface OnboardingRoute : Route {
+    @Serializable data object Splash : OnboardingRoute
     @Serializable data object Language : OnboardingRoute
     @Serializable data object Login : OnboardingRoute
     @Serializable data object BusinessName : OnboardingRoute

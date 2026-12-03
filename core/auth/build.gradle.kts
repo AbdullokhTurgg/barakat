@@ -1,5 +1,6 @@
 plugins {
     id("barakat.kmp.compose")
+    id("barakat.kotlin.serialization")
     id("barakat.koin")
 }
 
@@ -9,6 +10,7 @@ kotlin {
             implementation(projects.core.common)
             implementation(projects.core.data)
             implementation(libs.koin.compose)
+            api(projects.core.model)
         }
     }
 }

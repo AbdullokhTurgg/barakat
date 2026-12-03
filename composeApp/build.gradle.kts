@@ -16,6 +16,7 @@ kotlin {
             implementation(projects.core.designsystem)
             implementation(projects.core.navigation)
             implementation(projects.core.data)
+            implementation(projects.core.auth)
             implementation(projects.feature.onboarding)
             implementation(projects.feature.home)
             implementation(projects.feature.operations)

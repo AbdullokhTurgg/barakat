@@ -12,11 +12,11 @@ import org.koin.core.annotation.Single
 internal class AppNavigator : Navigator {
 
     private val stacks = mutableStateMapOf<Route, SnapshotStateList<Route>>()
-    private var startRoot: Route by mutableStateOf(OnboardingRoute.Language)
-    private var currentRoot: Route by mutableStateOf(OnboardingRoute.Language)
+    private var startRoot: Route by mutableStateOf(OnboardingRoute.Splash)
+    private var currentRoot: Route by mutableStateOf(OnboardingRoute.Splash)
 
     init {
-        resetTo(OnboardingRoute.Language)
+        resetTo(OnboardingRoute.Splash)
     }
 
     override val backStack: List<Route>

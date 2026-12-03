@@ -6,6 +6,7 @@ import kg.barakat.core.navigation.FeatureEntries
 import kg.barakat.core.navigation.OnboardingRoute
 import kg.barakat.feature.onboarding.language.LanguageRoute
 import kg.barakat.feature.onboarding.login.LoginRoute
+import kg.barakat.feature.onboarding.splash.SplashScreen
 import org.koin.core.annotation.Named
 import org.koin.core.annotation.Single
 
@@ -13,6 +14,7 @@ import org.koin.core.annotation.Single
 @Named("onboarding")
 internal class OnboardingEntries : FeatureEntries {
     override fun EntryProviderScope<Any>.register() {
+        entry<OnboardingRoute.Splash> { SplashScreen() }
         entry<OnboardingRoute.Language> { LanguageRoute() }
         entry<OnboardingRoute.Login> { LoginRoute() }
         entry<OnboardingRoute.BusinessName> { ScreenStub("O3") }

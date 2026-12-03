@@ -26,9 +26,7 @@ internal class LoginViewModel(private val navigator: Navigator) : ViewModel() {
 
     private fun onGoogleFinished(result: GoogleSignInResult) {
         mutableState.value = when (result) {
-            GoogleSignInResult.Success -> LoginUiState().also {
-                navigator.resetTo(OnboardingRoute.BusinessName)
-            }
+            GoogleSignInResult.Success -> LoginUiState(isSigningIn = true)
             GoogleSignInResult.Cancelled -> LoginUiState()
             is GoogleSignInResult.Failure -> LoginUiState(
                 error = if (result.isNetwork) LoginError.Network else LoginError.Generic,

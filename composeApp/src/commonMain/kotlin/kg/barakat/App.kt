@@ -11,13 +11,16 @@ import kg.barakat.core.model.AppLanguage
 import kg.barakat.di.BarakatApp
 import kg.barakat.locale.LocalAppLocale
 import kg.barakat.navigation.AppNavDisplay
+import kg.barakat.start.AppStartViewModel
 import org.koin.compose.KoinApplication
 import org.koin.compose.koinInject
+import org.koin.compose.viewmodel.koinViewModel
 import org.koin.plugin.module.dsl.koinConfiguration
 
 @Composable
 fun App() {
     KoinApplication(configuration = koinConfiguration<BarakatApp>()) {
+        koinViewModel<AppStartViewModel>()
         LocalizedContent {
             BarakatTheme {
                 AppNavDisplay()
