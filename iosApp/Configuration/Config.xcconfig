@@ -1,0 +1,5 @@
+TEAM_ID=
+BUNDLE_ID=kg.barakat.app
+APP_NAME=Barakat
+
+#include? "Config.local.xcconfig"
