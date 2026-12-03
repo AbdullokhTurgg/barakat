@@ -8,6 +8,7 @@ val generateSupabaseConfig = tasks.register<GenerateSupabaseConfigTask>("generat
     packageName.set("kg.barakat.core.data.remote")
     url.set(localSecret("supabase.url", "SUPABASE_URL"))
     publishableKey.set(localSecret("supabase.publishableKey", "SUPABASE_PUBLISHABLE_KEY"))
+    googleWebClientId.set(localSecret("google.webClientId", "GOOGLE_WEB_CLIENT_ID"))
     outputDir.set(layout.buildDirectory.dir("generated/supabaseConfig/kotlin"))
 }
 
@@ -22,6 +23,7 @@ kotlin {
                 api(project.dependencies.platform(libs.supabase.bom))
                 api(libs.supabase.auth)
                 api(libs.supabase.postgrest)
+                api(libs.supabase.compose.auth)
             }
         }
         androidMain.dependencies {

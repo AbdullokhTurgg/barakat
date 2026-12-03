@@ -1,4 +1,14 @@
 <resources>
     <string name="onboarding_slogan">Butun biznes telefonda — daftar va kalkulyatorsiz</string>
     <string name="onboarding_continue">Davom etish</string>
+    <string name="login_title">Barakat’ga xush kelibsiz</string>
+    <string name="login_subtitle">Bir marta kiring — telefon sizni eslab qoladi. Parol va SMS kerak emas.</string>
+    <string name="login_google">Google orqali kirish</string>
+    <string name="login_worker">Menda xoʻjayindan kod bor</string>
+    <string name="login_privacy">Raqamlaringizni faqat siz va ishchilaringiz koʻradi. Biz ularni sotmaymiz va hech kimga bermaymiz.</string>
+    <string name="login_terms">Davom etib, siz %1$s va %2$s bilan rozilik bildirasiz</string>
+    <string name="login_terms_link">shartlar</string>
+    <string name="login_privacy_link">maxfiylik siyosati</string>
+    <string name="login_error_network">Internet yoʻq. Aloqani tekshiring va qayta urinib koʻring</string>
+    <string name="login_error_generic">Kirib boʻlmadi. Qayta urinib koʻring</string>
 </resources>

@@ -5,6 +5,7 @@ import kg.barakat.core.designsystem.component.ScreenStub
 import kg.barakat.core.navigation.FeatureEntries
 import kg.barakat.core.navigation.OnboardingRoute
 import kg.barakat.feature.onboarding.language.LanguageRoute
+import kg.barakat.feature.onboarding.login.LoginRoute
 import org.koin.core.annotation.Named
 import org.koin.core.annotation.Single
 
@@ -13,7 +14,7 @@ import org.koin.core.annotation.Single
 internal class OnboardingEntries : FeatureEntries {
     override fun EntryProviderScope<Any>.register() {
         entry<OnboardingRoute.Language> { LanguageRoute() }
-        entry<OnboardingRoute.Login> { ScreenStub("O2") }
+        entry<OnboardingRoute.Login> { LoginRoute() }
         entry<OnboardingRoute.BusinessName> { ScreenStub("O3") }
         entry<OnboardingRoute.BusinessType> { ScreenStub("O4") }
         entry<OnboardingRoute.Items> { ScreenStub("O5") }

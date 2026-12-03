@@ -1,4 +1,14 @@
 <resources>
     <string name="onboarding_slogan">Бутун бизнес телефонда — дафтар ва калькуляторсиз</string>
     <string name="onboarding_continue">Давом этиш</string>
+    <string name="login_title">Barakat’га хуш келибсиз</string>
+    <string name="login_subtitle">Бир марта киринг — телефон сизни эслаб қолади. Парол ва SMS керак эмас.</string>
+    <string name="login_google">Google орқали кириш</string>
+    <string name="login_worker">Менда хўжайиндан код бор</string>
+    <string name="login_privacy">Рақамларингизни фақат сиз ва ишчиларингиз кўради. Биз уларни сотмаймиз ва ҳеч кимга бермаймиз.</string>
+    <string name="login_terms">Давом этиб, сиз %1$s ва %2$s билан розилик билдирасиз</string>
+    <string name="login_terms_link">шартлар</string>
+    <string name="login_privacy_link">махфийлик сиёсати</string>
+    <string name="login_error_network">Интернет йўқ. Алоқани текширинг ва қайта уриниб кўринг</string>
+    <string name="login_error_generic">Кириб бўлмади. Қайта уриниб кўринг</string>
 </resources>

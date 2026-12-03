@@ -12,4 +12,14 @@
     <string name="language_ru_badge">Ру</string>
     <string name="language_ru_title">Русский</string>
     <string name="language_ru_subtitle">кириллица</string>
+    <string name="login_title">Добро пожаловать в Barakat</string>
+    <string name="login_subtitle">Войдите один раз — дальше телефон вас запомнит. Пароль и SMS не нужны.</string>
+    <string name="login_google">Войти через Google</string>
+    <string name="login_worker">У меня код от хозяина</string>
+    <string name="login_privacy">Ваши цифры видите только вы и ваши работники. Мы их не продаём и никому не передаём.</string>
+    <string name="login_terms">Продолжая, вы соглашаетесь с %1$s и %2$s</string>
+    <string name="login_terms_link">условиями</string>
+    <string name="login_privacy_link">политикой конфиденциальности</string>
+    <string name="login_error_network">Нет интернета. Проверьте связь и попробуйте ещё раз</string>
+    <string name="login_error_generic">Не получилось войти. Попробуйте ещё раз</string>
 </resources>

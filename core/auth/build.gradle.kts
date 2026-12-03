@@ -1,5 +1,6 @@
 plugins {
-    id("barakat.kmp.library")
+    id("barakat.kmp.compose")
+    id("barakat.koin")
 }
 
 kotlin {
@@ -7,6 +8,7 @@ kotlin {
         commonMain.dependencies {
             implementation(projects.core.common)
             implementation(projects.core.data)
+            implementation(libs.koin.compose)
         }
     }
 }

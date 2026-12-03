@@ -13,6 +13,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -23,15 +24,19 @@ import kg.barakat.core.designsystem.resources.Res
 import kg.barakat.core.designsystem.resources.ic_plus
 import org.jetbrains.compose.resources.vectorResource
 
-enum class BarakatButtonStyle(
-    internal val container: Color,
-    internal val content: Color,
-    internal val hasShadow: Boolean = false,
-) {
-    Primary(BarakatColors.Gold500, BarakatColors.Gold900, hasShadow = true),
+enum class BarakatButtonStyle(internal val container: Color, internal val content: Color) {
+    Primary(BarakatColors.Gold500, BarakatColors.Gold900),
     Secondary(BarakatColors.Emerald100, BarakatColors.Emerald900),
+    Surface(BarakatColors.Card, BarakatColors.Ink),
     Ghost(Color.Transparent, BarakatColors.Emerald700),
 }
+
+private fun Modifier.buttonShadow(style: BarakatButtonStyle, shape: Shape): Modifier =
+    when (style) {
+        BarakatButtonStyle.Primary -> ctaShadow(shape)
+        BarakatButtonStyle.Surface -> cardShadow(shape)
+        else -> this
+    }
 
 @Composable
 fun BarakatButton(
@@ -40,6 +45,7 @@ fun BarakatButton(
     modifier: Modifier = Modifier,
     style: BarakatButtonStyle = BarakatButtonStyle.Primary,
     icon: ImageVector? = null,
+    iconTint: Color = style.content,
     enabled: Boolean = true,
 ) {
     val shape = RoundedCornerShape(BarakatRadius.md)
@@ -53,11 +59,16 @@ fun BarakatButton(
         ),
         contentPadding = PaddingValues(horizontal = Barakat.spacing.s5),
         modifier = modifier
-            .then(if (style.hasShadow && enabled) Modifier.ctaShadow(shape) else Modifier)
+            .then(if (enabled) Modifier.buttonShadow(style, shape) else Modifier)
             .defaultMinSize(minHeight = Barakat.spacing.tapMin),
     ) {
         icon?.let {
-            Icon(imageVector = it, contentDescription = null, modifier = Modifier.size(22.dp))
+            Icon(
+                imageVector = it,
+                contentDescription = null,
+                tint = iconTint,
+                modifier = Modifier.size(22.dp),
+            )
             Spacer(Modifier.width(Barakat.spacing.s2))
         }
         Text(text = text, style = Barakat.type.button)
