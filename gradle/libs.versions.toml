@@ -13,6 +13,8 @@ androidx-core = "1.16.0"
 androidx-lifecycle = "2.11.0"
 androidx-navigation = "2.10.0"
 koin = "4.2.2"
+koin-compiler = "1.2.3"
+navigation3 = "1.2.0"
 supabase = "3.9.0"
 ktor = "3.6.1"
 kotlinx-coroutines = "1.11.0"
@@ -46,6 +48,12 @@ koin-android = { module = "io.insert-koin:koin-android" }
 koin-compose = { module = "io.insert-koin:koin-compose" }
 koin-compose-viewmodel = { module = "io.insert-koin:koin-compose-viewmodel" }
 koin-test = { module = "io.insert-koin:koin-test" }
+koin-annotations = { module = "io.insert-koin:koin-annotations" }
+koin-compose-navigation3 = { module = "io.insert-koin:koin-compose-navigation3" }
+
+navigation3-runtime = { module = "androidx.navigation3:navigation3-runtime", version.ref = "navigation3" }
+navigation3-ui = { module = "org.jetbrains.androidx.navigation3:navigation3-ui", version.ref = "navigation3" }
+androidx-lifecycle-viewmodel-navigation3 = { module = "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-navigation3", version.ref = "androidx-lifecycle" }
 
 # Supabase
 supabase-bom = { module = "io.github.jan-tennert.supabase:bom", version.ref = "supabase" }
@@ -74,4 +82,5 @@ gradlePlugin-android = { module = "com.android.tools.build:gradle", version.ref 
 gradlePlugin-kotlin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
 gradlePlugin-composeCompiler = { module = "org.jetbrains.kotlin:compose-compiler-gradle-plugin", version.ref = "kotlin" }
 gradlePlugin-kotlinSerialization = { module = "org.jetbrains.kotlin:kotlin-serialization", version.ref = "kotlin" }
+gradlePlugin-koinCompiler = { module = "io.insert-koin:koin-compiler-gradle-plugin", version.ref = "koin-compiler" }
 gradlePlugin-composeMultiplatform = { module = "org.jetbrains.compose:compose-gradle-plugin", version.ref = "compose-multiplatform" }

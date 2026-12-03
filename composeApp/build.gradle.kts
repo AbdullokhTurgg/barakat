@@ -1,5 +1,6 @@
 plugins {
     id("barakat.kmp.compose")
+    id("barakat.koin")
 }
 
 kotlin {
@@ -13,6 +14,12 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             implementation(projects.core.designsystem)
+            implementation(projects.core.navigation)
+            implementation(libs.koin.compose)
+            implementation(libs.koin.compose.viewmodel)
+            implementation(libs.koin.compose.navigation3)
+            implementation(libs.navigation3.ui)
+            implementation(libs.androidx.lifecycle.viewmodel.navigation3)
         }
     }
 }

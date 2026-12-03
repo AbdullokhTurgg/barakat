@@ -1,14 +1,17 @@
 package kg.barakat
 
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
 import kg.barakat.core.designsystem.BarakatTheme
+import kg.barakat.di.BarakatApp
+import kg.barakat.navigation.AppNavDisplay
+import org.koin.compose.KoinApplication
+import org.koin.plugin.module.dsl.koinConfiguration
 
 @Composable
 fun App() {
-    BarakatTheme {
-        Surface(modifier = Modifier.fillMaxSize()) {}
+    KoinApplication(configuration = koinConfiguration<BarakatApp>()) {
+        BarakatTheme {
+            AppNavDisplay()
+        }
     }
 }

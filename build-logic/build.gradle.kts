@@ -8,4 +8,5 @@ dependencies {
     implementation(libs.gradlePlugin.composeCompiler)
     implementation(libs.gradlePlugin.composeMultiplatform)
     implementation(libs.gradlePlugin.kotlinSerialization)
+    implementation(libs.gradlePlugin.koinCompiler)
 }
