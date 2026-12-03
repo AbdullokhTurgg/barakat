@@ -4,6 +4,8 @@ import androidx.navigation3.runtime.EntryProviderScope
 import kg.barakat.core.designsystem.component.ScreenStub
 import kg.barakat.core.navigation.FeatureEntries
 import kg.barakat.core.navigation.OnboardingRoute
+import kg.barakat.feature.onboarding.business.BusinessNameRoute
+import kg.barakat.feature.onboarding.business.BusinessTypeRoute
 import kg.barakat.feature.onboarding.language.LanguageRoute
 import kg.barakat.feature.onboarding.login.LoginRoute
 import kg.barakat.feature.onboarding.splash.SplashScreen
@@ -17,8 +19,8 @@ internal class OnboardingEntries : FeatureEntries {
         entry<OnboardingRoute.Splash> { SplashScreen() }
         entry<OnboardingRoute.Language> { LanguageRoute() }
         entry<OnboardingRoute.Login> { LoginRoute() }
-        entry<OnboardingRoute.BusinessName> { ScreenStub("O3") }
-        entry<OnboardingRoute.BusinessType> { ScreenStub("O4") }
+        entry<OnboardingRoute.BusinessName> { BusinessNameRoute() }
+        entry<OnboardingRoute.BusinessType> { route -> BusinessTypeRoute(route) }
         entry<OnboardingRoute.Items> { ScreenStub("O5") }
         entry<OnboardingRoute.Recipe> { ScreenStub("O6") }
         entry<OnboardingRoute.Service> { ScreenStub("O6s") }

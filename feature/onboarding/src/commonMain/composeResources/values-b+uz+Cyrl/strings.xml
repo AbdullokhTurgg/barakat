@@ -11,4 +11,23 @@
     <string name="login_privacy_link">махфийлик сиёсати</string>
     <string name="login_error_network">Интернет йўқ. Алоқани текширинг ва қайта уриниб кўринг</string>
     <string name="login_error_generic">Кириб бўлмади. Қайта уриниб кўринг</string>
+    <string name="step_of">%2$d дан %1$d-қадам</string>
+    <string name="onboarding_next">Кейинги</string>
+    <string name="business_name_title">Бизнесингиз қандай номланади?</string>
+    <string name="business_name_label">Номи</string>
+    <string name="business_name_placeholder">«Нон» новвойхонаси</string>
+    <string name="business_city_label">Шаҳар</string>
+    <string name="business_city_default">Ўш</string>
+    <string name="business_currency_label">Валюта</string>
+    <string name="business_currency_value">Сом (KGS)</string>
+    <string name="business_name_hint">Номни ишчиларингиз кўради. Уни созламаларда ўзгартириш мумкин.</string>
+    <string name="business_type_title">Нима билан шуғулланасиз?</string>
+    <string name="business_type_hint">Иловадаги тугмалар жавобингизга боғлиқ. Кейин ўзгартириш мумкин.</string>
+    <string name="business_type_production">Ишлаб чиқараман</string>
+    <string name="business_type_production_hint">Новвойхона, цех, қандолатхона</string>
+    <string name="business_type_service">Хизмат кўрсатаман</string>
+    <string name="business_type_service_hint">Устахона, автосервис, салон</string>
+    <string name="business_type_trade">Савдо қиламан</string>
+    <string name="business_type_trade_hint">Дўкон, бозордаги раста</string>
+    <string name="business_save_error">Сақлаб бўлмади. Интернетни текширинг ва қайта уриниб кўринг</string>
 </resources>

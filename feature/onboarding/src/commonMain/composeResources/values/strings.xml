@@ -22,4 +22,23 @@
     <string name="login_privacy_link">политикой конфиденциальности</string>
     <string name="login_error_network">Нет интернета. Проверьте связь и попробуйте ещё раз</string>
     <string name="login_error_generic">Не получилось войти. Попробуйте ещё раз</string>
+    <string name="step_of">Шаг %1$d из %2$d</string>
+    <string name="onboarding_next">Дальше</string>
+    <string name="business_name_title">Как называется ваш бизнес?</string>
+    <string name="business_name_label">Название</string>
+    <string name="business_name_placeholder">Пекарня «Нон»</string>
+    <string name="business_city_label">Город</string>
+    <string name="business_city_default">Ош</string>
+    <string name="business_currency_label">Валюта</string>
+    <string name="business_currency_value">Сом (KGS)</string>
+    <string name="business_name_hint">Название увидят ваши работники. Его можно поменять в настройках.</string>
+    <string name="business_type_title">Чем вы занимаетесь?</string>
+    <string name="business_type_hint">От ответа зависит, какие кнопки будут в приложении. Поменять можно потом.</string>
+    <string name="business_type_production">Я произвожу</string>
+    <string name="business_type_production_hint">Пекарня, цех, кондитерская</string>
+    <string name="business_type_service">Я оказываю услуги</string>
+    <string name="business_type_service_hint">Мастерская, автосервис, салон</string>
+    <string name="business_type_trade">Я торгую</string>
+    <string name="business_type_trade_hint">Магазин, точка на базаре</string>
+    <string name="business_save_error">Не получилось сохранить. Проверьте интернет и попробуйте ещё раз</string>
 </resources>

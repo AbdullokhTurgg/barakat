@@ -11,4 +11,23 @@
     <string name="login_privacy_link">maxfiylik siyosati</string>
     <string name="login_error_network">Internet yoʻq. Aloqani tekshiring va qayta urinib koʻring</string>
     <string name="login_error_generic">Kirib boʻlmadi. Qayta urinib koʻring</string>
+    <string name="step_of">%2$d dan %1$d-qadam</string>
+    <string name="onboarding_next">Keyingi</string>
+    <string name="business_name_title">Biznesingiz qanday nomlanadi?</string>
+    <string name="business_name_label">Nomi</string>
+    <string name="business_name_placeholder">«Non» novvoyxonasi</string>
+    <string name="business_city_label">Shahar</string>
+    <string name="business_city_default">Oʻsh</string>
+    <string name="business_currency_label">Valyuta</string>
+    <string name="business_currency_value">Som (KGS)</string>
+    <string name="business_name_hint">Nomni ishchilaringiz koʻradi. Uni sozlamalarda oʻzgartirish mumkin.</string>
+    <string name="business_type_title">Nima bilan shugʻullanasiz?</string>
+    <string name="business_type_hint">Ilovadagi tugmalar javobingizga bogʻliq. Keyin oʻzgartirish mumkin.</string>
+    <string name="business_type_production">Ishlab chiqaraman</string>
+    <string name="business_type_production_hint">Novvoyxona, sex, qandolatxona</string>
+    <string name="business_type_service">Xizmat koʻrsataman</string>
+    <string name="business_type_service_hint">Ustaxona, avtoservis, salon</string>
+    <string name="business_type_trade">Savdo qilaman</string>
+    <string name="business_type_trade_hint">Doʻkon, bozordagi rasta</string>
+    <string name="business_save_error">Saqlab boʻlmadi. Internetni tekshiring va qayta urinib koʻring</string>
 </resources>
