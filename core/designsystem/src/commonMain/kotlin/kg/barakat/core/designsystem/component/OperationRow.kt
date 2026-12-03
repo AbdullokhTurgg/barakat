@@ -99,3 +99,8 @@ private fun OperationRowPreview() = PreviewSurface {
         }
     }
 }
+
+@Composable
+fun IconBadge(icon: ImageVector, tone: RowTone, modifier: Modifier = Modifier) {
+    IconBadge(icon = icon, container = tone.container, content = tone.content, modifier = modifier)
+}
