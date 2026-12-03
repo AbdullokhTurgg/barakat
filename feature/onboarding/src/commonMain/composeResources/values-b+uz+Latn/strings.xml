@@ -104,4 +104,12 @@
     <string name="recipe_cost">1 dona tannarxi</string>
     <string name="recipe_save">Retseptni saqlash</string>
     <string name="recipe_empty">Omborda xomashyo yoʻq. Uni oldingi qadamda qoʻshish mumkin.</string>
+    <string name="service_title">Xizmatga nima ketadi?</string>
+    <string name="service_name">Xizmat</string>
+    <string name="service_name_placeholder">Moy almashtirish</string>
+    <string name="service_price">Ish narxi, materiallarsiz</string>
+    <string name="service_hint">Bir xizmat uchun ombordan</string>
+    <string name="service_info">Mijoz ish va materiallar uchun toʻlaydi. Materiallar ombordan oʻzi hisobdan chiqariladi.</string>
+    <string name="service_save">Xizmatni saqlash</string>
+    <string name="service_empty">Omborda material yoʻq. Uni oldingi qadamda qoʻshish mumkin.</string>
 </resources>

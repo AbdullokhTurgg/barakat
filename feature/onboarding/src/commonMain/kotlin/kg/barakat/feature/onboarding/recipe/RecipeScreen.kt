@@ -30,30 +30,29 @@ import kg.barakat.feature.onboarding.resources.business_save_error
 import kg.barakat.feature.onboarding.resources.currency_amount
 import kg.barakat.feature.onboarding.resources.onboarding_skip
 import kg.barakat.feature.onboarding.resources.recipe_cost
-import kg.barakat.feature.onboarding.resources.recipe_empty
-import kg.barakat.feature.onboarding.resources.recipe_hint
-import kg.barakat.feature.onboarding.resources.recipe_product_name
-import kg.barakat.feature.onboarding.resources.recipe_product_placeholder
-import kg.barakat.feature.onboarding.resources.recipe_retail_price
-import kg.barakat.feature.onboarding.resources.recipe_save
-import kg.barakat.feature.onboarding.resources.recipe_title
+import kg.barakat.feature.onboarding.resources.service_info
 import kotlinx.collections.immutable.toImmutableList
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
+import org.koin.core.parameter.parametersOf
 
 @Composable
-internal fun RecipeRoute(viewModel: RecipeViewModel = koinViewModel()) {
+internal fun RecipeRoute(
+    mode: RecipeMode,
+    viewModel: RecipeViewModel = koinViewModel(key = mode.name) { parametersOf(mode) },
+) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     RecipeScreen(state = state, onAction = viewModel::onAction)
 }
 
 @Composable
 internal fun RecipeScreen(state: RecipeUiState, onAction: (RecipeAction) -> Unit) {
+    val texts = state.mode.texts
     OnboardingStepScaffold(
         step = 4,
         subtitle = state.name.trim().ifEmpty { null },
-        title = stringResource(Res.string.recipe_title),
-        actionText = stringResource(Res.string.recipe_save),
+        title = stringResource(texts.title),
+        actionText = stringResource(texts.save),
         actionEnabled = state.canSave,
         error = if (state.hasError) stringResource(Res.string.business_save_error) else null,
         onAction = { onAction(RecipeAction.Save) },
@@ -62,28 +61,32 @@ internal fun RecipeScreen(state: RecipeUiState, onAction: (RecipeAction) -> Unit
         onBack = { onAction(RecipeAction.Back) },
     ) {
         TextFieldCard(
-            label = stringResource(Res.string.recipe_product_name),
+            label = stringResource(texts.name),
             value = state.name,
-            placeholder = stringResource(Res.string.recipe_product_placeholder),
+            placeholder = stringResource(texts.namePlaceholder),
             onValueChange = { onAction(RecipeAction.NameChanged(it)) },
         )
         TextFieldCard(
-            label = stringResource(Res.string.recipe_retail_price),
+            label = stringResource(texts.price),
             value = state.retailPrice,
             keyboardType = KeyboardType.Decimal,
             onValueChange = { onAction(RecipeAction.RetailPriceChanged(it)) },
         )
         when {
             state.isLoading -> Unit
-            state.rows.isEmpty() -> HintText(stringResource(Res.string.recipe_empty))
-            else -> RecipeIngredients(state, onAction)
+            state.rows.isEmpty() -> HintText(stringResource(texts.empty))
+            else -> RecipeIngredients(state, texts, onAction)
         }
     }
 }
 
 @Composable
-private fun RecipeIngredients(state: RecipeUiState, onAction: (RecipeAction) -> Unit) {
-    HintText(stringResource(Res.string.recipe_hint))
+private fun RecipeIngredients(
+    state: RecipeUiState,
+    texts: RecipeTexts,
+    onAction: (RecipeAction) -> Unit,
+) {
+    HintText(stringResource(texts.hint))
     state.rows.firstOrNull { it.component.id == state.activeId }?.let { active ->
         ActiveRecipeRow(
             row = active,
@@ -100,7 +103,23 @@ private fun RecipeIngredients(state: RecipeUiState, onAction: (RecipeAction) -> 
             )
         }
     }
-    UnitCostCard(state.unitCost)
+    when (state.mode) {
+        RecipeMode.Product -> UnitCostCard(state.unitCost)
+        RecipeMode.Service -> InfoCard(stringResource(Res.string.service_info))
+    }
+}
+
+@Composable
+private fun InfoCard(text: String) {
+    Text(
+        text = text,
+        style = Barakat.type.body,
+        color = BarakatColors.Emerald900,
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(BarakatColors.Emerald100, RoundedCornerShape(BarakatRadius.md))
+            .padding(Barakat.spacing.s4),
+    )
 }
 
 @Composable

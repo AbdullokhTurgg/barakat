@@ -1,6 +1,7 @@
 package kg.barakat.feature.onboarding.recipe
 
 import androidx.compose.runtime.Immutable
+import kg.barakat.core.common.format.toMoneyOrNull
 import kg.barakat.core.model.Money
 import kg.barakat.core.model.Qty
 import kg.barakat.core.model.StockComponent
@@ -12,6 +13,7 @@ internal data class RecipeRow(val component: StockComponent, val qty: Qty = Qty.
 
 @Immutable
 internal data class RecipeUiState(
+    val mode: RecipeMode = RecipeMode.Product,
     val name: String = "",
     val retailPrice: String = "",
     val rows: ImmutableList<RecipeRow> = persistentListOf(),
@@ -24,7 +26,9 @@ internal data class RecipeUiState(
         get() = rows.fold(Money.Zero) { total, row -> total + row.component.costOf(row.qty) }
 
     val canSave: Boolean
-        get() = name.isNotBlank() && rows.any { it.qty.isPositive } && !isSaving
+        get() = name.isNotBlank() && !isSaving &&
+            (!mode.requiresLines || rows.any { it.qty.isPositive }) &&
+            (!mode.requiresPrice || retailPrice.toMoneyOrNull() != null)
 }
 
 internal sealed interface RecipeAction {

@@ -5,7 +5,6 @@ import androidx.lifecycle.viewModelScope
 import kg.barakat.core.common.format.toMoneyOrNull
 import kg.barakat.core.data.item.ItemRepository
 import kg.barakat.core.model.BaseUnit
-import kg.barakat.core.model.ItemKind
 import kg.barakat.core.model.NewRecipeItem
 import kg.barakat.core.model.Qty
 import kg.barakat.core.model.RecipeLine
@@ -17,20 +16,22 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import org.koin.core.annotation.InjectedParam
 import org.koin.core.annotation.KoinViewModel
 
 @KoinViewModel
 internal class RecipeViewModel(
+    @InjectedParam private val mode: RecipeMode,
     private val items: ItemRepository,
     private val navigator: Navigator,
 ) : ViewModel() {
 
-    private val mutableState = MutableStateFlow(RecipeUiState())
+    private val mutableState = MutableStateFlow(RecipeUiState(mode = mode))
     val state: StateFlow<RecipeUiState> = mutableState.asStateFlow()
 
     init {
         viewModelScope.launch {
-            val components = items.components(setOf(ItemKind.Raw)).getOrDefault(emptyList())
+            val components = items.components(mode.componentKinds).getOrDefault(emptyList())
             mutableState.update { state ->
                 state.copy(
                     rows = components.map(::RecipeRow).toImmutableList(),
@@ -76,7 +77,7 @@ internal class RecipeViewModel(
         if (!current.canSave) return
         val item = NewRecipeItem(
             name = current.name,
-            kind = ItemKind.Product,
+            kind = mode.itemKind,
             retailPrice = current.retailPrice.toMoneyOrNull(),
             lines = current.rows
                 .filter { it.qty.isPositive }

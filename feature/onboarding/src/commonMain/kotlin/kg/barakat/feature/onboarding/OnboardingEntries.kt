@@ -7,6 +7,7 @@ import kg.barakat.core.navigation.OnboardingRoute
 import kg.barakat.feature.onboarding.business.BusinessNameRoute
 import kg.barakat.feature.onboarding.business.BusinessTypeRoute
 import kg.barakat.feature.onboarding.items.ItemsRoute
+import kg.barakat.feature.onboarding.recipe.RecipeMode
 import kg.barakat.feature.onboarding.recipe.RecipeRoute
 import kg.barakat.feature.onboarding.language.LanguageRoute
 import kg.barakat.feature.onboarding.login.LoginRoute
@@ -24,8 +25,8 @@ internal class OnboardingEntries : FeatureEntries {
         entry<OnboardingRoute.BusinessName> { BusinessNameRoute() }
         entry<OnboardingRoute.BusinessType> { route -> BusinessTypeRoute(route) }
         entry<OnboardingRoute.Items> { ItemsRoute() }
-        entry<OnboardingRoute.Recipe> { RecipeRoute() }
-        entry<OnboardingRoute.Service> { ScreenStub("O6s") }
+        entry<OnboardingRoute.Recipe> { RecipeRoute(RecipeMode.Product) }
+        entry<OnboardingRoute.Service> { RecipeRoute(RecipeMode.Service) }
         entry<OnboardingRoute.Expenses> { ScreenStub("O7") }
         entry<OnboardingRoute.Invite> { ScreenStub("O8") }
         entry<OnboardingRoute.Ready> { ScreenStub("O9") }

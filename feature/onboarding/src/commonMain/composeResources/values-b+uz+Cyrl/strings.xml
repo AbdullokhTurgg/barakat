@@ -104,4 +104,12 @@
     <string name="recipe_cost">1 дона таннархи</string>
     <string name="recipe_save">Рецептни сақлаш</string>
     <string name="recipe_empty">Омборда хомашё йўқ. Уни олдинги қадамда қўшиш мумкин.</string>
+    <string name="service_title">Хизматга нима кетади?</string>
+    <string name="service_name">Хизмат</string>
+    <string name="service_name_placeholder">Мой алмаштириш</string>
+    <string name="service_price">Иш нархи, материалларсиз</string>
+    <string name="service_hint">Бир хизмат учун омбордан</string>
+    <string name="service_info">Мижоз иш ва материаллар учун тўлайди. Материаллар омбордан ўзи ҳисобдан чиқарилади.</string>
+    <string name="service_save">Хизматни сақлаш</string>
+    <string name="service_empty">Омборда материал йўқ. Уни олдинги қадамда қўшиш мумкин.</string>
 </resources>

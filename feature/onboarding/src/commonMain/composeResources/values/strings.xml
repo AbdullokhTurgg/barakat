@@ -129,4 +129,12 @@
     <string name="recipe_cost">Себестоимость 1 шт</string>
     <string name="recipe_save">Сохранить рецепт</string>
     <string name="recipe_empty">На складе нет сырья. Его можно добавить на прошлом шаге.</string>
+    <string name="service_title">Что уходит на услугу?</string>
+    <string name="service_name">Услуга</string>
+    <string name="service_name_placeholder">Замена масла</string>
+    <string name="service_price">Цена работы, без материалов</string>
+    <string name="service_hint">Со склада за одну услугу</string>
+    <string name="service_info">Клиент платит за работу и за материалы. Материалы спишутся со склада сами.</string>
+    <string name="service_save">Сохранить услугу</string>
+    <string name="service_empty">На складе нет материалов. Их можно добавить на прошлом шаге.</string>
 </resources>
