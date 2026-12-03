@@ -1,4 +1,4 @@
-package kg.barakat.feature.onboarding.items
+package kg.barakat.feature.onboarding.component
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.FlowRow

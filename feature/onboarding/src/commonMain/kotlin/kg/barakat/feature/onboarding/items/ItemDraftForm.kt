@@ -14,6 +14,7 @@ import kg.barakat.core.designsystem.component.Chip
 import kg.barakat.core.designsystem.component.TextFieldCard
 import kg.barakat.core.model.MeasureUnit
 import kg.barakat.core.model.PurchaseUnit
+import kg.barakat.feature.onboarding.component.ChipFlow
 import kg.barakat.feature.onboarding.component.HintText
 import kg.barakat.feature.onboarding.resources.Res
 import kg.barakat.feature.onboarding.resources.item_buy_as

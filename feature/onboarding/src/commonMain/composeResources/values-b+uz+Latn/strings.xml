@@ -112,4 +112,13 @@
     <string name="service_info">Mijoz ish va materiallar uchun toʻlaydi. Materiallar ombordan oʻzi hisobdan chiqariladi.</string>
     <string name="service_save">Xizmatni saqlash</string>
     <string name="service_empty">Omborda material yoʻq. Uni oldingi qadamda qoʻshish mumkin.</string>
+    <string name="expenses_title">Doimiy xarajatlar</string>
+    <string name="step_optional">oʻtkazib yuborish mumkin</string>
+    <string name="expenses_hint">Faqat haqiqatan bor xarajatlarni qoʻshing. Bino oʻzingizniki boʻlsa — ijarasiz.</string>
+    <string name="expense_monthly">Har oy</string>
+    <string name="expense_amount">Oylik summa</string>
+    <string name="expense_add">Xarajat qoʻshish</string>
+    <string name="suggest_rent">Ijara</string>
+    <string name="suggest_utilities">Svet va gaz</string>
+    <string name="suggest_transport">Transport</string>
 </resources>

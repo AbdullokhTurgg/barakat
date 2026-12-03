@@ -20,6 +20,7 @@ kotlin {
                 implementation(projects.core.common)
                 api(projects.core.model)
                 implementation(libs.multiplatform.settings)
+                implementation(libs.kotlinx.datetime)
                 api(project.dependencies.platform(libs.supabase.bom))
                 api(libs.supabase.auth)
                 api(libs.supabase.postgrest)

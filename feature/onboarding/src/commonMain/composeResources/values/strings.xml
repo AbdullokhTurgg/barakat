@@ -137,4 +137,13 @@
     <string name="service_info">Клиент платит за работу и за материалы. Материалы спишутся со склада сами.</string>
     <string name="service_save">Сохранить услугу</string>
     <string name="service_empty">На складе нет материалов. Их можно добавить на прошлом шаге.</string>
+    <string name="expenses_title">Постоянные расходы</string>
+    <string name="step_optional">можно пропустить</string>
+    <string name="expenses_hint">Добавьте только то, что у вас правда есть. Своё помещение — без аренды.</string>
+    <string name="expense_monthly">Каждый месяц</string>
+    <string name="expense_amount">Сумма в месяц</string>
+    <string name="expense_add">Добавить расход</string>
+    <string name="suggest_rent">Аренда</string>
+    <string name="suggest_utilities">Свет и газ</string>
+    <string name="suggest_transport">Транспорт</string>
 </resources>

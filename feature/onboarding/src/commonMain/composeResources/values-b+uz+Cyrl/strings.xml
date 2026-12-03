@@ -112,4 +112,13 @@
     <string name="service_info">Мижоз иш ва материаллар учун тўлайди. Материаллар омбордан ўзи ҳисобдан чиқарилади.</string>
     <string name="service_save">Хизматни сақлаш</string>
     <string name="service_empty">Омборда материал йўқ. Уни олдинги қадамда қўшиш мумкин.</string>
+    <string name="expenses_title">Доимий харажатлар</string>
+    <string name="step_optional">ўтказиб юбориш мумкин</string>
+    <string name="expenses_hint">Фақат ҳақиқатан бор харажатларни қўшинг. Бино ўзингизники бўлса — ижарасиз.</string>
+    <string name="expense_monthly">Ҳар ой</string>
+    <string name="expense_amount">Ойлик сумма</string>
+    <string name="expense_add">Харажат қўшиш</string>
+    <string name="suggest_rent">Ижара</string>
+    <string name="suggest_utilities">Свет ва газ</string>
+    <string name="suggest_transport">Транспорт</string>
 </resources>
