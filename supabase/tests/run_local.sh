@@ -8,4 +8,5 @@ psql -d barakat_test -v ON_ERROR_STOP=1 -q \
   -f tests/supabase_stub.sql \
   $(for m in migrations/*.sql; do printf -- "-f %s " "$m"; done) \
   -f tests/scenario_bakery.sql \
-  -f tests/scenario_service.sql
+  -f tests/scenario_service.sql \
+  -f tests/scenario_security.sql
