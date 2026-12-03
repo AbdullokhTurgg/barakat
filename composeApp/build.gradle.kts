@@ -15,9 +15,15 @@ kotlin {
         commonMain.dependencies {
             implementation(projects.core.designsystem)
             implementation(projects.core.navigation)
+            implementation(projects.feature.onboarding)
+            implementation(projects.feature.home)
+            implementation(projects.feature.operations)
+            implementation(projects.feature.stock)
+            implementation(projects.feature.debts)
+            implementation(projects.feature.reports)
+            implementation(projects.feature.settings)
             implementation(libs.koin.compose)
             implementation(libs.koin.compose.viewmodel)
-            implementation(libs.koin.compose.navigation3)
             implementation(libs.navigation3.ui)
             implementation(libs.androidx.lifecycle.viewmodel.navigation3)
         }

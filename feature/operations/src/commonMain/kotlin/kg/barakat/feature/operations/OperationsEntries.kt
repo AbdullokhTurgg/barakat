@@ -1,0 +1,24 @@
+package kg.barakat.feature.operations
+
+import androidx.navigation3.runtime.EntryProviderScope
+import kg.barakat.core.designsystem.component.ScreenStub
+import kg.barakat.core.navigation.FeatureEntries
+import kg.barakat.core.navigation.OperationsRoute
+import org.koin.core.annotation.Named
+import org.koin.core.annotation.Single
+
+@Single(binds = [FeatureEntries::class])
+@Named("operations")
+internal class OperationsEntries : FeatureEntries {
+    override fun EntryProviderScope<Any>.register() {
+        entry<OperationsRoute.Sale> { ScreenStub("P1") }
+        entry<OperationsRoute.SaleDone> { ScreenStub("P2") }
+        entry<OperationsRoute.NotEnough> { ScreenStub("P3") }
+        entry<OperationsRoute.Production> { ScreenStub("P4") }
+        entry<OperationsRoute.ServiceSale> { ScreenStub("P5") }
+        entry<OperationsRoute.Receipt> { ScreenStub("P6") }
+        entry<OperationsRoute.WriteOff> { ScreenStub("P7") }
+        entry<OperationsRoute.Inventory> { ScreenStub("P8") }
+        entry<OperationsRoute.DeleteOperation> { ScreenStub("N4") }
+    }
+}
