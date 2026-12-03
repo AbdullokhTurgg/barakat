@@ -22,7 +22,9 @@ import androidx.compose.ui.unit.sp
 import kg.barakat.core.designsystem.Barakat
 import kg.barakat.core.designsystem.BarakatColors
 import kg.barakat.core.designsystem.BarakatRadius
-import kg.barakat.core.designsystem.icon.BarakatIcons
+import kg.barakat.core.designsystem.resources.Res
+import kg.barakat.core.designsystem.resources.ic_alert
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 fun StockAlert(
@@ -43,7 +45,7 @@ fun StockAlert(
             .then(onClick?.let { Modifier.clickable(onClick = it) } ?: Modifier)
             .padding(horizontal = Barakat.spacing.s4, vertical = Barakat.spacing.s3),
     ) {
-        Icon(imageVector = BarakatIcons.Alert, contentDescription = null, tint = BarakatColors.Gold900, modifier = Modifier.size(24.dp))
+        Icon(imageVector = vectorResource(Res.drawable.ic_alert), contentDescription = null, tint = BarakatColors.Gold900, modifier = Modifier.size(24.dp))
         Text(text = text, style = textStyle, color = BarakatColors.Gold900, modifier = Modifier.weight(1f))
         actionText?.let {
             Text(text = it, style = textStyle.copy(fontWeight = FontWeight.SemiBold), color = BarakatColors.Gold900)

@@ -19,7 +19,9 @@ import androidx.compose.ui.unit.dp
 import kg.barakat.core.designsystem.Barakat
 import kg.barakat.core.designsystem.BarakatColors
 import kg.barakat.core.designsystem.BarakatRadius
-import kg.barakat.core.designsystem.icon.BarakatIcons
+import kg.barakat.core.designsystem.resources.Res
+import kg.barakat.core.designsystem.resources.ic_plus
+import org.jetbrains.compose.resources.vectorResource
 
 enum class BarakatButtonStyle(internal val container: Color, internal val content: Color) {
     Primary(BarakatColors.Gold500, BarakatColors.Gold900),
@@ -58,7 +60,7 @@ fun BarakatButton(
 @Preview
 @Composable
 private fun BarakatButtonPreview() = PreviewSurface {
-    BarakatButton(text = "Новая продажа", icon = BarakatIcons.Plus, onClick = {})
+    BarakatButton(text = "Новая продажа", icon = vectorResource(Res.drawable.ic_plus), onClick = {})
     BarakatButton(text = "Сканировать QR-код", style = BarakatButtonStyle.Secondary, onClick = {})
-    BarakatButton(text = "Добавить свою позицию", style = BarakatButtonStyle.Ghost, icon = BarakatIcons.Plus, onClick = {})
+    BarakatButton(text = "Добавить свою позицию", style = BarakatButtonStyle.Ghost, icon = vectorResource(Res.drawable.ic_plus), onClick = {})
 }

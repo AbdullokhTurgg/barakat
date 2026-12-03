@@ -22,7 +22,10 @@ import androidx.compose.ui.unit.dp
 import kg.barakat.core.designsystem.Barakat
 import kg.barakat.core.designsystem.BarakatColors
 import kg.barakat.core.designsystem.BarakatRadius
-import kg.barakat.core.designsystem.icon.BarakatIcons
+import kg.barakat.core.designsystem.resources.Res
+import kg.barakat.core.designsystem.resources.ic_package
+import kg.barakat.core.designsystem.resources.ic_users
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 fun StatTile(
@@ -69,7 +72,7 @@ fun IconBadge(icon: ImageVector, container: Color, content: Color, modifier: Mod
 private fun StatTilePreview() = PreviewSurface {
     Row(horizontalArrangement = Arrangement.spacedBy(Barakat.spacing.s3)) {
         StatTile(
-            icon = BarakatIcons.Users,
+            icon = vectorResource(Res.drawable.ic_users),
             label = "Должники",
             value = "4 200 сом",
             iconContainer = BarakatColors.Gold100,
@@ -78,7 +81,7 @@ private fun StatTilePreview() = PreviewSurface {
             modifier = Modifier.weight(1f),
         )
         StatTile(
-            icon = BarakatIcons.Package,
+            icon = vectorResource(Res.drawable.ic_package),
             label = "Склад",
             value = "24 позиции",
             badge = { Pill(text = "1 заканчивается", tone = PillTone.Up) },
