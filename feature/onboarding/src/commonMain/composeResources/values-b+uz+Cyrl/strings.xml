@@ -121,4 +121,22 @@
     <string name="suggest_rent">Ижара</string>
     <string name="suggest_utilities">Свет ва газ</string>
     <string name="suggest_transport">Транспорт</string>
+    <string name="invite_title">Ишчини таклиф қилинг</string>
+    <string name="invite_name">Ишчининг исми</string>
+    <string name="invite_name_placeholder">Шерзод</string>
+    <string name="invite_job">Лавозими</string>
+    <string name="invite_job_placeholder">новвой</string>
+    <string name="invite_salary">Маош</string>
+    <string name="salary_none">Йўқ</string>
+    <string name="salary_daily">Кунига</string>
+    <string name="salary_monthly">Ойига</string>
+    <string name="invite_salary_amount">Сумма, сом</string>
+    <string name="invite_create">Код олиш</string>
+    <string name="invite_hint">Ишчи Barakat’ни юклаб олсин, «Менда хўжайиндан код бор»ни боссин ва камерани кодга қаратсин.</string>
+    <string name="invite_code_label">Ёки кодни қўлда киритинг</string>
+    <string name="invite_expires">24 соат амал қилади</string>
+    <string name="invite_telegram">Telegram орқали юбориш</string>
+    <string name="invite_whatsapp">WhatsApp</string>
+    <string name="invite_share_text">Barakat’га кириш коди: %1$s</string>
+    <string name="invite_done">Тайёр</string>
 </resources>

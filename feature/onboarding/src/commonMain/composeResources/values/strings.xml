@@ -146,4 +146,22 @@
     <string name="suggest_rent">Аренда</string>
     <string name="suggest_utilities">Свет и газ</string>
     <string name="suggest_transport">Транспорт</string>
+    <string name="invite_title">Пригласите работника</string>
+    <string name="invite_name">Имя работника</string>
+    <string name="invite_name_placeholder">Шерзод</string>
+    <string name="invite_job">Должность</string>
+    <string name="invite_job_placeholder">пекарь</string>
+    <string name="invite_salary">Зарплата</string>
+    <string name="salary_none">Нет</string>
+    <string name="salary_daily">В день</string>
+    <string name="salary_monthly">В месяц</string>
+    <string name="invite_salary_amount">Сумма, сом</string>
+    <string name="invite_create">Получить код</string>
+    <string name="invite_hint">Пусть работник скачает Barakat, нажмёт «У меня код от хозяина» и наведёт камеру на код.</string>
+    <string name="invite_code_label">Или код вручную</string>
+    <string name="invite_expires">действует 24 часа</string>
+    <string name="invite_telegram">Отправить в Telegram</string>
+    <string name="invite_whatsapp">WhatsApp</string>
+    <string name="invite_share_text">Код для входа в Barakat: %1$s</string>
+    <string name="invite_done">Готово</string>
 </resources>

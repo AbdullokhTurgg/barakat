@@ -121,4 +121,22 @@
     <string name="suggest_rent">Ijara</string>
     <string name="suggest_utilities">Svet va gaz</string>
     <string name="suggest_transport">Transport</string>
+    <string name="invite_title">Ishchini taklif qiling</string>
+    <string name="invite_name">Ishchining ismi</string>
+    <string name="invite_name_placeholder">Sherzod</string>
+    <string name="invite_job">Lavozimi</string>
+    <string name="invite_job_placeholder">novvoy</string>
+    <string name="invite_salary">Maosh</string>
+    <string name="salary_none">Yoʻq</string>
+    <string name="salary_daily">Kuniga</string>
+    <string name="salary_monthly">Oyiga</string>
+    <string name="invite_salary_amount">Summa, som</string>
+    <string name="invite_create">Kod olish</string>
+    <string name="invite_hint">Ishchi Barakat’ni yuklab olsin, «Menda xoʻjayindan kod bor»ni bossin va kamerani kodga qaratsin.</string>
+    <string name="invite_code_label">Yoki kodni qoʻlda kiriting</string>
+    <string name="invite_expires">24 soat amal qiladi</string>
+    <string name="invite_telegram">Telegram orqali yuborish</string>
+    <string name="invite_whatsapp">WhatsApp</string>
+    <string name="invite_share_text">Barakat’ga kirish kodi: %1$s</string>
+    <string name="invite_done">Tayyor</string>
 </resources>

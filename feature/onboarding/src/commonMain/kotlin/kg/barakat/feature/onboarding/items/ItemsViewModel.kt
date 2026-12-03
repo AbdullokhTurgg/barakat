@@ -8,6 +8,7 @@ import kg.barakat.core.model.BusinessType
 import kg.barakat.core.model.ItemKind
 import kg.barakat.core.navigation.Navigator
 import kg.barakat.core.navigation.OnboardingRoute
+import kg.barakat.core.navigation.Route
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.collections.immutable.toPersistentList
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -85,7 +86,7 @@ internal class ItemsViewModel(
     private fun kindFor(type: BusinessType?) =
         if (type == BusinessType.Production) ItemKind.Raw else ItemKind.Goods
 
-    private fun nextRoute() = when (state.value.businessType) {
+    private fun nextRoute(): Route = when (state.value.businessType) {
         BusinessType.Service -> OnboardingRoute.Service
         BusinessType.Trade -> OnboardingRoute.Expenses
         else -> OnboardingRoute.Recipe
