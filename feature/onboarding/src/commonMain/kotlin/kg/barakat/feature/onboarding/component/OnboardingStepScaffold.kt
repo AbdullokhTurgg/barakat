@@ -17,6 +17,7 @@ import androidx.compose.ui.Modifier
 import kg.barakat.core.designsystem.Barakat
 import kg.barakat.core.designsystem.BarakatColors
 import kg.barakat.core.designsystem.component.BarakatButton
+import kg.barakat.core.designsystem.component.BarakatButtonStyle
 import kg.barakat.core.designsystem.component.StepDots
 import kg.barakat.core.designsystem.component.TopBar
 import kg.barakat.feature.onboarding.resources.Res
@@ -34,6 +35,9 @@ internal fun OnboardingStepScaffold(
     modifier: Modifier = Modifier,
     actionEnabled: Boolean = true,
     error: String? = null,
+    subtitle: String? = null,
+    skipText: String? = null,
+    onSkip: () -> Unit = {},
     onBack: (() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
@@ -45,7 +49,10 @@ internal fun OnboardingStepScaffold(
     ) {
         TopBar(
             title = title,
-            subtitle = stringResource(Res.string.step_of, step, ONBOARDING_STEPS),
+            subtitle = listOfNotNull(
+                stringResource(Res.string.step_of, step, ONBOARDING_STEPS),
+                subtitle,
+            ).joinToString(" · "),
             onBack = onBack,
         )
         Column(
@@ -77,6 +84,14 @@ internal fun OnboardingStepScaffold(
                 enabled = actionEnabled,
                 modifier = Modifier.fillMaxWidth(),
             )
+            skipText?.let {
+                BarakatButton(
+                    text = it,
+                    style = BarakatButtonStyle.Ghost,
+                    onClick = onSkip,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
         }
     }
 }

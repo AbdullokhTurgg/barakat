@@ -95,4 +95,13 @@
         <item quantity="one">%1$s дона</item>
         <item quantity="other">%1$s дона</item>
     </plurals>
+    <string name="onboarding_skip">Ўтказиб юбориш</string>
+    <string name="recipe_title">Нима ишлаб чиқарасиз?</string>
+    <string name="recipe_product_name">Маҳсулот</string>
+    <string name="recipe_product_placeholder">Нон</string>
+    <string name="recipe_retail_price">1 дона чакана нархи</string>
+    <string name="recipe_hint">1 донага қанча хомашё кетади? Шунда у омбордан ўзи ҳисобдан чиқарилади.</string>
+    <string name="recipe_cost">1 дона таннархи</string>
+    <string name="recipe_save">Рецептни сақлаш</string>
+    <string name="recipe_empty">Омборда хомашё йўқ. Уни олдинги қадамда қўшиш мумкин.</string>
 </resources>

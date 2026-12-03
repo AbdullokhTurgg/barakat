@@ -120,4 +120,13 @@
         <item quantity="many">%1$s штук</item>
         <item quantity="other">%1$s штуки</item>
     </plurals>
+    <string name="onboarding_skip">Пропустить</string>
+    <string name="recipe_title">Что вы выпускаете?</string>
+    <string name="recipe_product_name">Продукция</string>
+    <string name="recipe_product_placeholder">Хлеб</string>
+    <string name="recipe_retail_price">Цена в розницу за 1 шт</string>
+    <string name="recipe_hint">Сколько сырья уходит на 1 шт? Тогда оно будет списываться со склада само.</string>
+    <string name="recipe_cost">Себестоимость 1 шт</string>
+    <string name="recipe_save">Сохранить рецепт</string>
+    <string name="recipe_empty">На складе нет сырья. Его можно добавить на прошлом шаге.</string>
 </resources>

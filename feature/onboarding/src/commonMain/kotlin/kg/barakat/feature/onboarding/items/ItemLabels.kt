@@ -2,6 +2,7 @@ package kg.barakat.feature.onboarding.items
 
 import androidx.compose.runtime.Composable
 import kg.barakat.core.common.format.formatAmount
+import kg.barakat.core.model.BaseUnit
 import kg.barakat.core.model.MeasureUnit
 import kg.barakat.core.model.PurchaseUnit
 import kg.barakat.core.model.Qty
@@ -111,3 +112,19 @@ private val Qty.pluralQuantity: Int
     }
 
 private const val FRACTION_PLURAL_QUANTITY = 2
+
+@Composable
+internal fun baseAmount(qty: Qty, unit: BaseUnit): String {
+    val (value, measure) = when {
+        unit == BaseUnit.Gram && qty >= OneThousand -> qty.inThousands() to MeasureUnit.Kilogram
+        unit == BaseUnit.Gram -> qty to MeasureUnit.Gram
+        unit == BaseUnit.Milliliter && qty >= OneThousand -> qty.inThousands() to MeasureUnit.Liter
+        unit == BaseUnit.Milliliter -> qty to MeasureUnit.Milliliter
+        else -> qty to MeasureUnit.Piece
+    }
+    return measureAmount(value, measure)
+}
+
+private val OneThousand = Qty.of(1_000)
+
+private fun Qty.inThousands() = Qty(milli / 1_000)

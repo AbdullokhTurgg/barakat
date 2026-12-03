@@ -95,4 +95,13 @@
         <item quantity="one">%1$s dona</item>
         <item quantity="other">%1$s dona</item>
     </plurals>
+    <string name="onboarding_skip">Oʻtkazib yuborish</string>
+    <string name="recipe_title">Nima ishlab chiqarasiz?</string>
+    <string name="recipe_product_name">Mahsulot</string>
+    <string name="recipe_product_placeholder">Non</string>
+    <string name="recipe_retail_price">1 dona chakana narxi</string>
+    <string name="recipe_hint">1 donaga qancha xomashyo ketadi? Shunda u ombordan oʻzi hisobdan chiqariladi.</string>
+    <string name="recipe_cost">1 dona tannarxi</string>
+    <string name="recipe_save">Retseptni saqlash</string>
+    <string name="recipe_empty">Omborda xomashyo yoʻq. Uni oldingi qadamda qoʻshish mumkin.</string>
 </resources>

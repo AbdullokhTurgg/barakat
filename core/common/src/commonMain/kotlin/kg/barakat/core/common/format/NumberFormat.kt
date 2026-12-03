@@ -19,9 +19,15 @@ fun Money.formatSigned(): String = when {
     else -> formatSom()
 }
 
-fun Qty.formatAmount(maxFractionDigits: Int = 1): String {
+fun Qty.formatAmount(maxFractionDigits: Int = 1): String =
+    formatScaled(milli, Qty.MILLI_PER_UNIT, maxFractionDigits)
+
+fun Money.formatSomFraction(maxFractionDigits: Int = 1): String =
+    formatScaled(tiyin, Money.TIYIN_PER_SOM, maxFractionDigits)
+
+private fun formatScaled(value: Long, unit: Long, maxFractionDigits: Int): String {
     val scale = (1..maxFractionDigits).fold(1L) { acc, _ -> acc * 10 }
-    val scaled = roundHalfUp(milli * scale, Qty.MILLI_PER_UNIT)
+    val scaled = roundHalfUp(value * scale, unit)
     val whole = abs(scaled) / scale
     val fraction = (abs(scaled) % scale).toString()
         .padStart(maxFractionDigits, '0')
