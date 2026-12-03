@@ -23,8 +23,12 @@ import kg.barakat.core.designsystem.resources.Res
 import kg.barakat.core.designsystem.resources.ic_plus
 import org.jetbrains.compose.resources.vectorResource
 
-enum class BarakatButtonStyle(internal val container: Color, internal val content: Color) {
-    Primary(BarakatColors.Gold500, BarakatColors.Gold900),
+enum class BarakatButtonStyle(
+    internal val container: Color,
+    internal val content: Color,
+    internal val hasShadow: Boolean = false,
+) {
+    Primary(BarakatColors.Gold500, BarakatColors.Gold900, hasShadow = true),
     Secondary(BarakatColors.Emerald100, BarakatColors.Emerald900),
     Ghost(Color.Transparent, BarakatColors.Emerald700),
 }
@@ -43,10 +47,13 @@ fun BarakatButton(
         onClick = onClick,
         enabled = enabled,
         shape = shape,
-        colors = ButtonDefaults.buttonColors(containerColor = style.container, contentColor = style.content),
+        colors = ButtonDefaults.buttonColors(
+            containerColor = style.container,
+            contentColor = style.content,
+        ),
         contentPadding = PaddingValues(horizontal = Barakat.spacing.s5),
         modifier = modifier
-            .then(if (style == BarakatButtonStyle.Primary && enabled) Modifier.ctaShadow(shape) else Modifier)
+            .then(if (style.hasShadow && enabled) Modifier.ctaShadow(shape) else Modifier)
             .defaultMinSize(minHeight = Barakat.spacing.tapMin),
     ) {
         icon?.let {
@@ -60,7 +67,17 @@ fun BarakatButton(
 @Preview
 @Composable
 private fun BarakatButtonPreview() = PreviewSurface {
-    BarakatButton(text = "Новая продажа", icon = vectorResource(Res.drawable.ic_plus), onClick = {})
-    BarakatButton(text = "Сканировать QR-код", style = BarakatButtonStyle.Secondary, onClick = {})
-    BarakatButton(text = "Добавить свою позицию", style = BarakatButtonStyle.Ghost, icon = vectorResource(Res.drawable.ic_plus), onClick = {})
+    val plus = vectorResource(Res.drawable.ic_plus)
+    BarakatButton(text = "Новая продажа", icon = plus, onClick = {})
+    BarakatButton(
+        text = "Сканировать QR-код",
+        style = BarakatButtonStyle.Secondary,
+        onClick = {},
+    )
+    BarakatButton(
+        text = "Добавить свою позицию",
+        style = BarakatButtonStyle.Ghost,
+        icon = plus,
+        onClick = {},
+    )
 }

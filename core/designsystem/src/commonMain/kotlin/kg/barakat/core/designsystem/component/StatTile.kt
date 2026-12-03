@@ -63,7 +63,12 @@ fun IconBadge(icon: ImageVector, container: Color, content: Color, modifier: Mod
             .size(40.dp)
             .background(container, RoundedCornerShape(BarakatRadius.sm)),
     ) {
-        Icon(imageVector = icon, contentDescription = null, tint = content, modifier = Modifier.size(22.dp))
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = content,
+            modifier = Modifier.size(22.dp),
+        )
     }
 }
 

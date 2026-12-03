@@ -45,10 +45,24 @@ fun StockAlert(
             .then(onClick?.let { Modifier.clickable(onClick = it) } ?: Modifier)
             .padding(horizontal = Barakat.spacing.s4, vertical = Barakat.spacing.s3),
     ) {
-        Icon(imageVector = vectorResource(Res.drawable.ic_alert), contentDescription = null, tint = BarakatColors.Gold900, modifier = Modifier.size(24.dp))
-        Text(text = text, style = textStyle, color = BarakatColors.Gold900, modifier = Modifier.weight(1f))
+        Icon(
+            imageVector = vectorResource(Res.drawable.ic_alert),
+            contentDescription = null,
+            tint = BarakatColors.Gold900,
+            modifier = Modifier.size(24.dp),
+        )
+        Text(
+            text = text,
+            style = textStyle,
+            color = BarakatColors.Gold900,
+            modifier = Modifier.weight(1f),
+        )
         actionText?.let {
-            Text(text = it, style = textStyle.copy(fontWeight = FontWeight.SemiBold), color = BarakatColors.Gold900)
+            Text(
+                text = it,
+                style = textStyle.copy(fontWeight = FontWeight.SemiBold),
+                color = BarakatColors.Gold900,
+            )
         }
     }
 }
@@ -56,6 +70,10 @@ fun StockAlert(
 @Preview
 @Composable
 private fun StockAlertPreview() = PreviewSurface {
-    StockAlert(text = "Мука заканчивается — хватит на 2 дня", actionText = "Открыть", onClick = {})
+    StockAlert(
+        text = "Мука заканчивается — хватит на 2 дня",
+        actionText = "Открыть",
+        onClick = {},
+    )
     StockAlert(text = "После выпуска муки хватит на 1 день")
 }

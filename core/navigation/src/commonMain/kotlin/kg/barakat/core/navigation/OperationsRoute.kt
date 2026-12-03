@@ -3,7 +3,12 @@ package kg.barakat.core.navigation
 import kotlinx.serialization.Serializable
 
 sealed interface OperationsRoute : Route {
-    @Serializable data class Sale(val itemId: String? = null, val clientId: String? = null) : OperationsRoute
+    @Serializable
+    data class Sale(
+        val itemId: String? = null,
+        val clientId: String? = null,
+    ) : OperationsRoute
+
     @Serializable data class SaleDone(val operationId: String) : OperationsRoute
     @Serializable data class NotEnough(val itemId: String, val requestedQty: Long) : OperationsRoute
     @Serializable data class Production(val itemId: String? = null) : OperationsRoute

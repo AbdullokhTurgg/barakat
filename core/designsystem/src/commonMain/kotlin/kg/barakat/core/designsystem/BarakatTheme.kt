@@ -73,14 +73,29 @@ fun interFamily(): FontFamily = FontFamily(
 @Immutable
 data class BarakatType(
     val family: FontFamily = FontFamily.Default,
-    val amountHero: TextStyle = TextStyle(fontFamily = family, fontWeight = FontWeight.Bold, fontSize = 40.sp, lineHeight = 44.sp, letterSpacing = (-0.02).em, fontFeatureSettings = "tnum"),
-    val amount: TextStyle = TextStyle(fontFamily = family, fontWeight = FontWeight.Bold, fontSize = 20.sp, lineHeight = 26.sp, letterSpacing = (-0.01).em, fontFeatureSettings = "tnum"),
-    val title: TextStyle = TextStyle(fontFamily = family, fontWeight = FontWeight.Bold, fontSize = 24.sp, lineHeight = 30.sp, letterSpacing = (-0.01).em),
-    val heading: TextStyle = TextStyle(fontFamily = family, fontWeight = FontWeight.SemiBold, fontSize = 18.sp, lineHeight = 24.sp),
-    val body: TextStyle = TextStyle(fontFamily = family, fontWeight = FontWeight.Normal, fontSize = 16.sp, lineHeight = 24.sp),
-    val label: TextStyle = TextStyle(fontFamily = family, fontWeight = FontWeight.Medium, fontSize = 14.sp, lineHeight = 20.sp),
-    val caption: TextStyle = TextStyle(fontFamily = family, fontWeight = FontWeight.Normal, fontSize = 13.sp, lineHeight = 18.sp),
-    val button: TextStyle = TextStyle(fontFamily = family, fontWeight = FontWeight.SemiBold, fontSize = 17.sp, lineHeight = 17.sp),
+    val amountHero: TextStyle = family.style(FontWeight.Bold, 40, 44, -0.02f, tabular = true),
+    val amount: TextStyle = family.style(FontWeight.Bold, 20, 26, -0.01f, tabular = true),
+    val title: TextStyle = family.style(FontWeight.Bold, 24, 30, -0.01f),
+    val heading: TextStyle = family.style(FontWeight.SemiBold, 18, 24),
+    val body: TextStyle = family.style(FontWeight.Normal, 16, 24),
+    val label: TextStyle = family.style(FontWeight.Medium, 14, 20),
+    val caption: TextStyle = family.style(FontWeight.Normal, 13, 18),
+    val button: TextStyle = family.style(FontWeight.SemiBold, 17, 17),
+)
+
+private fun FontFamily.style(
+    weight: FontWeight,
+    size: Int,
+    lineHeight: Int,
+    tracking: Float = 0f,
+    tabular: Boolean = false,
+) = TextStyle(
+    fontFamily = this,
+    fontWeight = weight,
+    fontSize = size.sp,
+    lineHeight = lineHeight.sp,
+    letterSpacing = tracking.em,
+    fontFeatureSettings = if (tabular) "tnum" else null,
 )
 
 val LocalBarakatSpacing = staticCompositionLocalOf { BarakatSpacing() }

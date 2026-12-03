@@ -33,6 +33,10 @@ import androidx.compose.ui.unit.sp
 import kg.barakat.core.designsystem.Barakat
 import kg.barakat.core.designsystem.BarakatColors
 import kg.barakat.core.designsystem.BarakatRadius
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
+
+private val CurrencyStyle = SpanStyle(fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
 
 @Immutable
 data class HeroCell(val label: String, val value: String)
@@ -43,7 +47,7 @@ fun HeroAmount(
     amount: String,
     currency: String,
     modifier: Modifier = Modifier,
-    cells: List<HeroCell> = emptyList(),
+    cells: ImmutableList<HeroCell> = persistentListOf(),
     onClick: (() -> Unit)? = null,
     badge: (@Composable () -> Unit)? = null,
 ) {
@@ -67,7 +71,7 @@ fun HeroAmount(
             Text(
                 text = buildAnnotatedString {
                     append(amount)
-                    withStyle(SpanStyle(fontSize = 20.sp, fontWeight = FontWeight.SemiBold)) { append(" $currency") }
+                    withStyle(CurrencyStyle) { append(" $currency") }
                 },
                 style = Barakat.type.amountHero,
                 color = BarakatColors.OnBrand,
@@ -80,7 +84,7 @@ fun HeroAmount(
 }
 
 @Composable
-private fun HeroCells(cells: List<HeroCell>) {
+private fun HeroCells(cells: ImmutableList<HeroCell>) {
     Spacer(Modifier.height(Barakat.spacing.s4))
     HorizontalDivider(color = Color.White.copy(alpha = 0.14f))
     Row(
@@ -89,8 +93,19 @@ private fun HeroCells(cells: List<HeroCell>) {
     ) {
         cells.forEach { cell ->
             Column(Modifier.weight(1f)) {
-                Text(text = cell.label, style = Barakat.type.caption, color = BarakatColors.OnBrandMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text(text = cell.value, style = Barakat.type.body.copy(fontWeight = FontWeight.SemiBold), color = BarakatColors.OnBrand, maxLines = 1)
+                Text(
+                    text = cell.label,
+                    style = Barakat.type.caption,
+                    color = BarakatColors.OnBrandMuted,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Text(
+                    text = cell.value,
+                    style = Barakat.type.body.copy(fontWeight = FontWeight.SemiBold),
+                    color = BarakatColors.OnBrand,
+                    maxLines = 1,
+                )
             }
         }
     }
@@ -103,7 +118,11 @@ private fun HeroAmountPreview() = PreviewSurface {
         label = "Чистая прибыль сегодня",
         amount = "1 017",
         currency = "сом",
-        cells = listOf(HeroCell("Выручка", "3 000"), HeroCell("Себестоимость", "−750"), HeroCell("Расходы", "−1 233")),
+        cells = persistentListOf(
+            HeroCell("Выручка", "3 000"),
+            HeroCell("Себестоимость", "−750"),
+            HeroCell("Расходы", "−1 233"),
+        ),
         badge = { Pill(text = "+12% ко вчера", tone = PillTone.Gold) },
     )
 }

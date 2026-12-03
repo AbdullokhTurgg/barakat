@@ -19,6 +19,10 @@ kotlin {
             implementation(libs.library("compose-ui-tooling-preview"))
             implementation(libs.library("androidx-lifecycle-viewmodel-compose"))
             implementation(libs.library("androidx-lifecycle-runtime-compose"))
+            implementation(libs.library("kotlinx-collections-immutable"))
+        }
+        androidMain.dependencies {
+            implementation(libs.library("compose-ui-tooling"))
         }
     }
 }
