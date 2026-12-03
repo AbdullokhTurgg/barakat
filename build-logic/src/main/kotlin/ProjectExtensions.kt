@@ -16,3 +16,11 @@ internal fun VersionCatalog.library(alias: String): Provider<MinimalExternalModu
 
 internal fun Project.moduleNamespace(): String =
     "kg.barakat." + path.removePrefix(":").replace(':', '.').replace("-", "")
+
+fun Project.localSecret(key: String, env: String): String {
+    val file = rootProject.file("local.properties")
+    val fromFile = file.takeIf { it.exists() }?.let { local ->
+        java.util.Properties().apply { local.inputStream().use(::load) }.getProperty(key)
+    }
+    return fromFile ?: System.getenv(env).orEmpty()
+}

@@ -1,12 +1,32 @@
 plugins {
     id("barakat.kmp.library")
     id("barakat.kotlin.serialization")
+    id("barakat.koin")
+}
+
+val generateSupabaseConfig = tasks.register<GenerateSupabaseConfigTask>("generateSupabaseConfig") {
+    packageName.set("kg.barakat.core.data.remote")
+    url.set(localSecret("supabase.url", "SUPABASE_URL"))
+    publishableKey.set(localSecret("supabase.publishableKey", "SUPABASE_PUBLISHABLE_KEY"))
+    outputDir.set(layout.buildDirectory.dir("generated/supabaseConfig/kotlin"))
 }
 
 kotlin {
     sourceSets {
-        commonMain.dependencies {
-            implementation(projects.core.common)
+        commonMain {
+            kotlin.srcDir(generateSupabaseConfig.map { it.outputDir })
+            dependencies {
+                implementation(projects.core.common)
+                api(project.dependencies.platform(libs.supabase.bom))
+                api(libs.supabase.auth)
+                api(libs.supabase.postgrest)
+            }
+        }
+        androidMain.dependencies {
+            implementation(libs.ktor.client.okhttp)
+        }
+        iosMain.dependencies {
+            implementation(libs.ktor.client.darwin)
         }
     }
 }
