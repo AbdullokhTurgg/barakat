@@ -1,8 +1,5 @@
 package kg.barakat.core.designsystem
 
-// Тема Barakat для Compose Multiplatform, собрана из design/tokens.json.
-// Шрифт Inter — composeResources/font. Цифры — моноширинные (tnum).
-
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
@@ -27,36 +24,34 @@ import kg.barakat.core.designsystem.resources.inter_regular
 import kg.barakat.core.designsystem.resources.inter_semibold
 import org.jetbrains.compose.resources.Font
 
-// ---------- Цвета (tokens.json → color) ----------
 object BarakatColors {
-    val Emerald900 = Color(0xFF073D2F) // текст на emerald-100, нажатый герой
-    val Emerald700 = Color(0xFF0B5D47) // бренд: карточка прибыли, активная вкладка
-    val Emerald500 = Color(0xFF16855F) // доход «+», ссылки, фокус
-    val Emerald100 = Color(0xFFDDF2E9) // светлая заливка, фон иконок «приход»
-    val Gold500 = Color(0xFFF2B233)    // ОДНА главная кнопка на экране
-    val Gold900 = Color(0xFF3D2A02)    // текст на золоте
-    val Gold100 = Color(0xFFFCEFD2)    // подсказки о складе
-    val Ink = Color(0xFF10231D)        // основной текст
-    val InkMuted = Color(0xFF56665F)   // подписи
+    val Emerald900 = Color(0xFF073D2F)
+    val Emerald700 = Color(0xFF0B5D47)
+    val Emerald500 = Color(0xFF16855F)
+    val Emerald100 = Color(0xFFDDF2E9)
+    val Gold500 = Color(0xFFF2B233)
+    val Gold900 = Color(0xFF3D2A02)
+    val Gold100 = Color(0xFFFCEFD2)
+    val Ink = Color(0xFF10231D)
+    val InkMuted = Color(0xFF56665F)
     val OnBrand = Color(0xFFFFFFFF)
     val OnBrandMuted = Color(0xFFA9DCC7)
-    val Surface = Color(0xFFF3F6F4)    // фон экрана
+    val Surface = Color(0xFFF3F6F4)
     val Card = Color(0xFFFFFFFF)
     val Line = Color(0xFFE2E8E5)
-    val Danger500 = Color(0xFFC2412D)  // расход «−», просрочка — всегда со знаком или словом
+    val Danger500 = Color(0xFFC2412D)
     val Danger100 = Color(0xFFFBE6E1)
 }
 
-// ---------- Отступы, радиусы, размеры ----------
 @Immutable
 data class BarakatSpacing(
-    val s1: Dp = 4.dp,   // между суммой и подписью
-    val s2: Dp = 8.dp,   // внутри строк
-    val s3: Dp = 12.dp,  // между карточками
-    val s4: Dp = 16.dp,  // поля экрана, отступ карточки
-    val s5: Dp = 24.dp,  // между разделами, отступ героя
-    val s6: Dp = 32.dp,  // онбординг
-    val tapMin: Dp = 52.dp, // минимальная высота кнопок и строк (пользователи 40+)
+    val s1: Dp = 4.dp,
+    val s2: Dp = 8.dp,
+    val s3: Dp = 12.dp,
+    val s4: Dp = 16.dp,
+    val s5: Dp = 24.dp,
+    val s6: Dp = 32.dp,
+    val tapMin: Dp = 52.dp,
     val iconMd: Dp = 24.dp,
 )
 
@@ -67,8 +62,6 @@ object BarakatRadius {
     val pill = 999.dp
 }
 
-// ---------- Шрифт ----------
-// Inter (OFL, см. INTER_LICENSE.txt): кириллица, узбекские ў қ ғ ҳ и латиница с oʻ gʻ.
 @Composable
 fun interFamily(): FontFamily = FontFamily(
     Font(Res.font.inter_regular, FontWeight.Normal),
@@ -84,9 +77,9 @@ data class BarakatType(
     val amount: TextStyle = TextStyle(fontFamily = family, fontWeight = FontWeight.Bold, fontSize = 20.sp, lineHeight = 26.sp, letterSpacing = (-0.01).em, fontFeatureSettings = "tnum"),
     val title: TextStyle = TextStyle(fontFamily = family, fontWeight = FontWeight.Bold, fontSize = 24.sp, lineHeight = 30.sp, letterSpacing = (-0.01).em),
     val heading: TextStyle = TextStyle(fontFamily = family, fontWeight = FontWeight.SemiBold, fontSize = 18.sp, lineHeight = 24.sp),
-    val body: TextStyle = TextStyle(fontFamily = family, fontWeight = FontWeight.Normal, fontSize = 16.sp, lineHeight = 24.sp), // не меньше 16sp
+    val body: TextStyle = TextStyle(fontFamily = family, fontWeight = FontWeight.Normal, fontSize = 16.sp, lineHeight = 24.sp),
     val label: TextStyle = TextStyle(fontFamily = family, fontWeight = FontWeight.Medium, fontSize = 14.sp, lineHeight = 20.sp),
-    val caption: TextStyle = TextStyle(fontFamily = family, fontWeight = FontWeight.Normal, fontSize = 13.sp, lineHeight = 18.sp), // минимум в приложении
+    val caption: TextStyle = TextStyle(fontFamily = family, fontWeight = FontWeight.Normal, fontSize = 13.sp, lineHeight = 18.sp),
     val button: TextStyle = TextStyle(fontFamily = family, fontWeight = FontWeight.SemiBold, fontSize = 17.sp, lineHeight = 17.sp),
 )
 
@@ -133,7 +126,7 @@ fun BarakatTheme(content: @Composable () -> Unit) {
         LocalBarakatType provides type,
     ) {
         MaterialTheme(
-            colorScheme = LightScheme, // тёмной темы в MVP нет
+            colorScheme = LightScheme,
             shapes = BarakatShapes,
             typography = Typography(
                 displaySmall = type.amountHero,

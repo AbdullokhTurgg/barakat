@@ -6,7 +6,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import kg.barakat.core.designsystem.BarakatTheme
 
-// Root of the app. DI and navigation are added in the next steps of stage 1.
 @Composable
 fun App() {
     BarakatTheme {

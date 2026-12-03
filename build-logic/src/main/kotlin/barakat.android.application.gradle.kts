@@ -1,4 +1,3 @@
-// AGP 9: Kotlin встроен в AGP, отдельный плагин kotlin-android не нужен.
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
