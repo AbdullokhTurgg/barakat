@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">Barakat</string>
+    <string name="onboarding_slogan">Весь бизнес в телефоне — без тетради и калькулятора</string>
+    <string name="onboarding_continue">Продолжить</string>
+    <string name="language_title">Тилни танланг · Tilni tanlang · Выберите язык</string>
+    <string name="language_uz_cyrl_badge">Ўз</string>
+    <string name="language_uz_cyrl_title">Ўзбекча</string>
+    <string name="language_uz_cyrl_subtitle">кирилл ёзуви</string>
+    <string name="language_uz_latn_badge">Oʻz</string>
+    <string name="language_uz_latn_title">Oʻzbekcha</string>
+    <string name="language_uz_latn_subtitle">lotin yozuvi</string>
+    <string name="language_ru_badge">Ру</string>
+    <string name="language_ru_title">Русский</string>
+    <string name="language_ru_subtitle">кириллица</string>
+</resources>

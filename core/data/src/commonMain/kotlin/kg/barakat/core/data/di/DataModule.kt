@@ -1,5 +1,6 @@
 package kg.barakat.core.data.di
 
+import com.russhwolf.settings.Settings
 import io.github.jan.supabase.SupabaseClient
 import kg.barakat.core.data.remote.createBarakatSupabaseClient
 import org.koin.core.annotation.ComponentScan
@@ -13,4 +14,7 @@ import org.koin.core.annotation.Single
 class DataModule {
     @Single
     fun supabaseClient(): SupabaseClient = createBarakatSupabaseClient()
+
+    @Single
+    fun settings(): Settings = Settings()
 }

@@ -4,6 +4,7 @@ import androidx.navigation3.runtime.EntryProviderScope
 import kg.barakat.core.designsystem.component.ScreenStub
 import kg.barakat.core.navigation.FeatureEntries
 import kg.barakat.core.navigation.OnboardingRoute
+import kg.barakat.feature.onboarding.language.LanguageRoute
 import org.koin.core.annotation.Named
 import org.koin.core.annotation.Single
 
@@ -11,7 +12,7 @@ import org.koin.core.annotation.Single
 @Named("onboarding")
 internal class OnboardingEntries : FeatureEntries {
     override fun EntryProviderScope<Any>.register() {
-        entry<OnboardingRoute.Language> { ScreenStub("O1") }
+        entry<OnboardingRoute.Language> { LanguageRoute() }
         entry<OnboardingRoute.Login> { ScreenStub("O2") }
         entry<OnboardingRoute.BusinessName> { ScreenStub("O3") }
         entry<OnboardingRoute.BusinessType> { ScreenStub("O4") }

@@ -43,7 +43,7 @@ fun ChoiceCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     subtitle: String? = null,
-    icon: ImageVector? = null,
+    leading: (@Composable () -> Unit)? = null,
 ) {
     val shape = RoundedCornerShape(BarakatRadius.md)
     Row(
@@ -58,7 +58,7 @@ fun ChoiceCard(
             .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
             .padding(Barakat.spacing.s4),
     ) {
-        icon?.let { ChoiceIcon(it) }
+        leading?.invoke()
         Column(Modifier.weight(1f)) {
             Text(
                 text = title,
@@ -78,19 +78,33 @@ fun ChoiceCard(
 }
 
 @Composable
-private fun ChoiceIcon(icon: ImageVector) {
-    Box(
-        contentAlignment = Alignment.Center,
-        modifier = Modifier
-            .size(52.dp)
-            .background(BarakatColors.Emerald100, RoundedCornerShape(14.dp)),
-    ) {
+fun ChoiceIcon(icon: ImageVector, modifier: Modifier = Modifier) {
+    ChoiceLeading(modifier) {
         Icon(
             imageVector = icon,
             contentDescription = null,
             tint = BarakatColors.Emerald700,
             modifier = Modifier.size(28.dp),
         )
+    }
+}
+
+@Composable
+fun ChoiceBadge(text: String, modifier: Modifier = Modifier) {
+    ChoiceLeading(modifier) {
+        Text(text = text, style = Barakat.type.amount, color = BarakatColors.Emerald700)
+    }
+}
+
+@Composable
+private fun ChoiceLeading(modifier: Modifier, content: @Composable () -> Unit) {
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = modifier
+            .size(52.dp)
+            .background(BarakatColors.Emerald100, RoundedCornerShape(14.dp)),
+    ) {
+        content()
     }
 }
 
@@ -114,16 +128,22 @@ private fun ChoiceCardPreview() = PreviewSurface {
     ChoiceCard(
         title = "Я произвожу",
         subtitle = "Пекарня, цех, кондитерская",
-        icon = icon,
+        leading = { ChoiceIcon(icon) },
         selected = true,
         onClick = {},
     )
     ChoiceCard(
         title = "Я торгую",
         subtitle = "Магазин, точка на базаре",
-        icon = icon,
+        leading = { ChoiceIcon(icon) },
         selected = false,
         onClick = {},
     )
-    ChoiceCard(title = "Русский", selected = false, onClick = {})
+    ChoiceCard(
+        title = "Русский",
+        subtitle = "кириллица",
+        leading = { ChoiceBadge("Ру") },
+        selected = false,
+        onClick = {},
+    )
 }

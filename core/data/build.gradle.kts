@@ -17,6 +17,8 @@ kotlin {
             kotlin.srcDir(generateSupabaseConfig.map { it.outputDir })
             dependencies {
                 implementation(projects.core.common)
+                api(projects.core.model)
+                implementation(libs.multiplatform.settings)
                 api(project.dependencies.platform(libs.supabase.bom))
                 api(libs.supabase.auth)
                 api(libs.supabase.postgrest)
