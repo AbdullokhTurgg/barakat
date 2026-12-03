@@ -5,4 +5,4 @@
 Начни с `docs/01-product-and-decisions.md` — продукт и принятые решения. Затем `docs/08-roadmap.md`.
 
 - Экраны: `design/screens/png` (картинки), `design/prototype.html` (кликабельно, открыть в браузере).
-- База: `backend/supabase/migrations` + проверка `backend/supabase/tests/run_local.sh`.
+- База: `supabase/migrations` + проверка `supabase/tests/run_local.sh`.

@@ -11,7 +11,10 @@
 --   5. Количества храним в базовой единице позиции (шт, г, мл), деньги в сомах.
 -- =====================================================================
 
-create extension if not exists pgcrypto;
+-- pgcrypto (bcrypt для PIN) — в схеме extensions, как в Supabase. Вызовы — с префиксом extensions.,
+-- потому что функции работают с search_path = public.
+create schema if not exists extensions;
+create extension if not exists pgcrypto with schema extensions;
 
 -- ---------------------------------------------------------------------
 -- Перечисления
@@ -474,9 +477,9 @@ begin
   end if;
   if w.pin_hash is null then
     if w.invite_expires_at is null or w.invite_expires_at < now() then raise exception 'invite_invalid_or_expired'; end if;
-    update members set pin_hash = crypt(p_pin, gen_salt('bf')), pin_failed = 0, invite_expires_at = null
+    update members set pin_hash = extensions.crypt(p_pin, extensions.gen_salt('bf')), pin_failed = 0, invite_expires_at = null
     where id = w.id;
-  elsif w.pin_hash <> crypt(p_pin, w.pin_hash) then
+  elsif w.pin_hash <> extensions.crypt(p_pin, w.pin_hash) then
     update members set pin_failed = pin_failed + 1,
            pin_locked_until = case when pin_failed + 1 >= 5 then now() + interval '15 minutes' end
     where id = w.id;

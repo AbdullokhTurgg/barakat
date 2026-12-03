@@ -2,7 +2,7 @@
 -- Запуск: psql -v ON_ERROR_STOP=1 -f supabase_stub.sql -f ../migrations/*.sql -f scenario_bakery.sql
 \set QUIET on
 \pset footer off
-insert into auth.users values
+insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-00000000000a', 'karim@example.com'),   -- хозяин
   ('00000000-0000-0000-0000-00000000000b', null);                   -- работник (анонимный вход)
 
@@ -58,7 +58,7 @@ select business_id = (select v from ctx where k='biz') as first_login_ok, error 
 select error from worker_login((select code from inv), '0000');
 reset role;
 select 'pin_failed after wrong pin' as check, pin_failed from members where display_name='Шерзод';
-insert into auth.users values ('00000000-0000-0000-0000-0000000000b2', null);  -- новый телефон Шерзода
+insert into auth.users (id, email) values ('00000000-0000-0000-0000-0000000000b2', null);  -- новый телефон Шерзода
 set role authenticated;
 select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000b2', false);
 select business_id is not null as relogin_new_phone_ok, error from worker_login((select code from inv), '1234');

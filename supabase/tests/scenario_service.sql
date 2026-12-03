@@ -3,7 +3,7 @@
 \set QUIET on
 \pset footer off
 reset role;
-insert into auth.users values ('00000000-0000-0000-0000-0000000000c1', 'motor@example.com');
+insert into auth.users (id, email) values ('00000000-0000-0000-0000-0000000000c1', 'motor@example.com');
 set role authenticated;
 select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000c1', false);
 create temp table s_ctx (k text primary key, v uuid);
