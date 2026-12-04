@@ -150,4 +150,15 @@
         <item quantity="one">Ombor: %1$d ta pozitsiya</item>
         <item quantity="other">Ombor: %1$d ta pozitsiya</item>
     </plurals>
+    <string name="worker_subtitle">Ishchi uchun</string>
+    <string name="worker_title">Kod orqali kirish</string>
+    <string name="worker_hint">Xoʻjayin koʻrsatgan kodni kiriting.</string>
+    <string name="worker_invited_by">Sizni taklif qilmoqda</string>
+    <string name="worker_pin_create">4 raqamli PIN oʻylab toping</string>
+    <string name="worker_pin_enter">PIN kiriting</string>
+    <string name="worker_login">Kirish</string>
+    <string name="worker_error_code">Kod topilmadi yoki eskirgan. Xoʻjayindan yangi kod soʻrang.</string>
+    <string name="worker_error_pin">PIN notoʻgʻri</string>
+    <string name="worker_error_locked">Juda koʻp notoʻgʻri PIN. 15 daqiqadan keyin urinib koʻring yoki xoʻjayindan PIN’ni tiklashni soʻrang.</string>
+    <string name="worker_error_attempts">Juda koʻp urinish. 15 daqiqa kuting.</string>
 </resources>

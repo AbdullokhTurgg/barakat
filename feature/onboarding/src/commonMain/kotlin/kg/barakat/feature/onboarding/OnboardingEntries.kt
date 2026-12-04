@@ -1,7 +1,6 @@
 package kg.barakat.feature.onboarding
 
 import androidx.navigation3.runtime.EntryProviderScope
-import kg.barakat.core.designsystem.component.ScreenStub
 import kg.barakat.core.navigation.FeatureEntries
 import kg.barakat.core.navigation.OnboardingRoute
 import kg.barakat.feature.onboarding.business.BusinessNameRoute
@@ -15,6 +14,7 @@ import kg.barakat.feature.onboarding.recipe.RecipeRoute
 import kg.barakat.feature.onboarding.language.LanguageRoute
 import kg.barakat.feature.onboarding.login.LoginRoute
 import kg.barakat.feature.onboarding.splash.SplashScreen
+import kg.barakat.feature.onboarding.worker.WorkerLoginRoute
 import org.koin.core.annotation.Named
 import org.koin.core.annotation.Single
 
@@ -33,6 +33,6 @@ internal class OnboardingEntries : FeatureEntries {
         entry<OnboardingRoute.Expenses> { ExpensesRoute() }
         entry<OnboardingRoute.Invite> { InviteRoute() }
         entry<OnboardingRoute.Ready> { ReadyRoute() }
-        entry<OnboardingRoute.WorkerLogin> { ScreenStub("W0") }
+        entry<OnboardingRoute.WorkerLogin> { WorkerLoginRoute() }
     }
 }

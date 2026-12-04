@@ -47,6 +47,7 @@ internal class AppNavigator : Navigator {
     }
 
     override fun resetTo(route: Route) {
+        if (backStack == listOf(route)) return
         stacks.clear()
         stacks[route] = mutableStateListOf(route)
         startRoot = route

@@ -177,4 +177,15 @@
         <item quantity="many">Склад: %1$d позиций</item>
         <item quantity="other">Склад: %1$d позиции</item>
     </plurals>
+    <string name="worker_subtitle">Для работника</string>
+    <string name="worker_title">Вход по коду</string>
+    <string name="worker_hint">Введите код, который показал хозяин.</string>
+    <string name="worker_invited_by">Вас приглашает</string>
+    <string name="worker_pin_create">Придумайте PIN из 4 цифр</string>
+    <string name="worker_pin_enter">Введите PIN</string>
+    <string name="worker_login">Войти</string>
+    <string name="worker_error_code">Код не найден или устарел. Попросите у хозяина новый код.</string>
+    <string name="worker_error_pin">Неверный PIN</string>
+    <string name="worker_error_locked">Слишком много неверных PIN. Попробуйте через 15 минут или попросите хозяина сбросить PIN.</string>
+    <string name="worker_error_attempts">Слишком много попыток. Подождите 15 минут.</string>
 </resources>

@@ -150,4 +150,15 @@
         <item quantity="one">Омбор: %1$d та позиция</item>
         <item quantity="other">Омбор: %1$d та позиция</item>
     </plurals>
+    <string name="worker_subtitle">Ишчи учун</string>
+    <string name="worker_title">Код орқали кириш</string>
+    <string name="worker_hint">Хўжайин кўрсатган кодни киритинг.</string>
+    <string name="worker_invited_by">Сизни таклиф қилмоқда</string>
+    <string name="worker_pin_create">4 рақамли PIN ўйлаб топинг</string>
+    <string name="worker_pin_enter">PIN киритинг</string>
+    <string name="worker_login">Кириш</string>
+    <string name="worker_error_code">Код топилмади ёки эскирган. Хўжайиндан янги код сўранг.</string>
+    <string name="worker_error_pin">PIN нотўғри</string>
+    <string name="worker_error_locked">Жуда кўп нотўғри PIN. 15 дақиқадан кейин уриниб кўринг ёки хўжайиндан PIN’ни тиклашни сўранг.</string>
+    <string name="worker_error_attempts">Жуда кўп уриниш. 15 дақиқа кутинг.</string>
 </resources>
