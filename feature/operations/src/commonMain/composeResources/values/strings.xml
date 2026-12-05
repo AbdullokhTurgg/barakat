@@ -1,0 +1,18 @@
+<resources>
+    <string name="sale_title">Новая продажа</string>
+    <string name="sale_choose">Что продаёте?</string>
+    <string name="sale_item">Товар</string>
+    <string name="sale_in_stock">на складе %1$s</string>
+    <string name="sale_retail">В розницу · %1$s</string>
+    <string name="sale_wholesale">Оптом · %1$s</string>
+    <string name="sale_quantity">Количество</string>
+    <string name="sale_total">Итого</string>
+    <string name="sale_save">Сохранить продажу</string>
+    <string name="sale_no_price">У товара нет цены продажи.</string>
+    <string name="sale_empty">Нет товаров для продажи. Добавьте их на складе.</string>
+    <string name="operation_error">Не получилось сохранить. Проверьте интернет и попробуйте ещё раз</string>
+    <string name="unit_pcs">шт</string>
+    <string name="unit_kg">кг</string>
+    <string name="unit_l">л</string>
+    <string name="currency_amount">%1$s сом</string>
+</resources>

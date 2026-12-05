@@ -4,6 +4,7 @@ import androidx.navigation3.runtime.EntryProviderScope
 import kg.barakat.core.designsystem.component.ScreenStub
 import kg.barakat.core.navigation.FeatureEntries
 import kg.barakat.core.navigation.OperationsRoute
+import kg.barakat.feature.operations.sale.SaleRoute
 import org.koin.core.annotation.Named
 import org.koin.core.annotation.Single
 
@@ -11,7 +12,7 @@ import org.koin.core.annotation.Single
 @Named("operations")
 internal class OperationsEntries : FeatureEntries {
     override fun EntryProviderScope<Any>.register() {
-        entry<OperationsRoute.Sale> { ScreenStub("P1") }
+        entry<OperationsRoute.Sale> { route -> SaleRoute(route) }
         entry<OperationsRoute.SaleDone> { ScreenStub("P2") }
         entry<OperationsRoute.NotEnough> { ScreenStub("P3") }
         entry<OperationsRoute.Production> { ScreenStub("P4") }

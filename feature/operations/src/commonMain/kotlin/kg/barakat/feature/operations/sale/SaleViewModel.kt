@@ -1,0 +1,91 @@
+package kg.barakat.feature.operations.sale
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import kg.barakat.core.common.format.formatAmount
+import kg.barakat.core.data.operation.OperationRepository
+import kg.barakat.core.model.NewSale
+import kg.barakat.core.model.OperationError
+import kg.barakat.core.model.OperationException
+import kg.barakat.core.model.Qty
+import kg.barakat.core.navigation.Navigator
+import kg.barakat.core.navigation.OperationsRoute
+import kotlinx.collections.immutable.toImmutableList
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import org.koin.core.annotation.InjectedParam
+import org.koin.core.annotation.KoinViewModel
+
+@KoinViewModel
+internal class SaleViewModel(
+    @InjectedParam private val route: OperationsRoute.Sale,
+    private val operations: OperationRepository,
+    private val navigator: Navigator,
+) : ViewModel() {
+
+    private val mutableState = MutableStateFlow(SaleUiState())
+    val state: StateFlow<SaleUiState> = mutableState.asStateFlow()
+
+    init {
+        viewModelScope.launch {
+            val items = operations.saleItems().getOrDefault(emptyList())
+            mutableState.update { state ->
+                state.copy(
+                    items = items.toImmutableList(),
+                    selected = items.firstOrNull { it.id == route.itemId },
+                    isLoading = false,
+                )
+            }
+        }
+    }
+
+    fun onAction(action: SaleAction) {
+        when (action) {
+            is SaleAction.Select -> mutableState.update { it.copy(selected = action.item) }
+            SaleAction.ChangeItem -> mutableState.update { it.copy(selected = null) }
+            is SaleAction.PriceTypeChanged -> mutableState.update {
+                it.copy(priceType = action.type)
+            }
+            is SaleAction.QuantityChanged -> mutableState.update {
+                it.copy(quantity = action.value)
+            }
+            SaleAction.Increment -> changeQuantity(Qty.of(1))
+            SaleAction.Decrement -> changeQuantity(Qty.of(-1))
+            SaleAction.Save -> save()
+            SaleAction.Back -> navigator.back()
+        }
+    }
+
+    private fun changeQuantity(delta: Qty) {
+        mutableState.update { state ->
+            val next = maxOf(state.saleUnits + delta, Qty.Zero)
+            state.copy(quantity = next.formatAmount(maxFractionDigits = 3))
+        }
+    }
+
+    private fun save() {
+        val current = state.value
+        val item = current.selected ?: return
+        if (!current.canSave) return
+        val baseQty = item.toBaseUnits(current.saleUnits)
+        mutableState.update { it.copy(isSaving = true, hasError = false) }
+        viewModelScope.launch {
+            operations.createSale(NewSale(item.id, baseQty, current.priceType))
+                .onSuccess { navigator.navigate(OperationsRoute.SaleDone(it)) }
+                .onFailure { error -> onSaveFailed(item.id, baseQty, error) }
+        }
+    }
+
+    private fun onSaveFailed(itemId: String, requested: Qty, error: Throwable) {
+        mutableState.update { it.copy(isSaving = false) }
+        when ((error as? OperationException)?.error) {
+            is OperationError.NotEnoughStock -> navigator.navigate(
+                OperationsRoute.NotEnough(itemId = itemId, requestedQty = requested.milli),
+            )
+            else -> mutableState.update { it.copy(hasError = true) }
+        }
+    }
+}

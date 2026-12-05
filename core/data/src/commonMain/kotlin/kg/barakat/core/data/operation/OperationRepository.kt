@@ -1,0 +1,10 @@
+package kg.barakat.core.data.operation
+
+import kg.barakat.core.model.NewSale
+import kg.barakat.core.model.SaleItem
+
+interface OperationRepository {
+    suspend fun saleItems(): Result<List<SaleItem>>
+
+    suspend fun createSale(sale: NewSale): Result<String>
+}

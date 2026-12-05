@@ -1,0 +1,18 @@
+<resources>
+    <string name="sale_title">Yangi savdo</string>
+    <string name="sale_choose">Nima sotasiz?</string>
+    <string name="sale_item">Tovar</string>
+    <string name="sale_in_stock">omborda %1$s</string>
+    <string name="sale_retail">Chakana · %1$s</string>
+    <string name="sale_wholesale">Ulgurji · %1$s</string>
+    <string name="sale_quantity">Miqdori</string>
+    <string name="sale_total">Jami</string>
+    <string name="sale_save">Savdoni saqlash</string>
+    <string name="sale_no_price">Tovarning sotish narxi yoʻq.</string>
+    <string name="sale_empty">Sotish uchun tovar yoʻq. Ularni omborga qoʻshing.</string>
+    <string name="operation_error">Saqlab boʻlmadi. Internetni tekshiring va qayta urinib koʻring</string>
+    <string name="unit_pcs">dona</string>
+    <string name="unit_kg">kg</string>
+    <string name="unit_l">l</string>
+    <string name="currency_amount">%1$s som</string>
+</resources>

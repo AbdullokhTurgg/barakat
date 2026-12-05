@@ -1,0 +1,18 @@
+<resources>
+    <string name="sale_title">Янги савдо</string>
+    <string name="sale_choose">Нима сотасиз?</string>
+    <string name="sale_item">Товар</string>
+    <string name="sale_in_stock">омборда %1$s</string>
+    <string name="sale_retail">Чакана · %1$s</string>
+    <string name="sale_wholesale">Улгуржи · %1$s</string>
+    <string name="sale_quantity">Миқдори</string>
+    <string name="sale_total">Жами</string>
+    <string name="sale_save">Савдони сақлаш</string>
+    <string name="sale_no_price">Товарнинг сотиш нархи йўқ.</string>
+    <string name="sale_empty">Сотиш учун товар йўқ. Уларни омборга қўшинг.</string>
+    <string name="operation_error">Сақлаб бўлмади. Интернетни текширинг ва қайта уриниб кўринг</string>
+    <string name="unit_pcs">дона</string>
+    <string name="unit_kg">кг</string>
+    <string name="unit_l">л</string>
+    <string name="currency_amount">%1$s сом</string>
+</resources>
