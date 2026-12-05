@@ -3,7 +3,9 @@ package kg.barakat.feature.operations.sale
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kg.barakat.core.common.format.formatAmount
+import kg.barakat.core.data.membership.MembershipRepository
 import kg.barakat.core.data.operation.OperationRepository
+import kg.barakat.core.model.BusinessType
 import kg.barakat.core.model.NewSale
 import kg.barakat.core.model.OperationError
 import kg.barakat.core.model.OperationException
@@ -23,6 +25,7 @@ import org.koin.core.annotation.KoinViewModel
 internal class SaleViewModel(
     @InjectedParam private val route: OperationsRoute.Sale,
     private val operations: OperationRepository,
+    private val memberships: MembershipRepository,
     private val navigator: Navigator,
 ) : ViewModel() {
 
@@ -32,11 +35,13 @@ internal class SaleViewModel(
     init {
         viewModelScope.launch {
             val items = operations.saleItems().getOrDefault(emptyList())
+            val isProduction = memberships.current()?.businessType == BusinessType.Production
             mutableState.update { state ->
                 state.copy(
                     items = items.toImmutableList(),
                     selected = items.firstOrNull { it.id == route.itemId },
                     isLoading = false,
+                    canRecordProduction = isProduction,
                 )
             }
         }
@@ -55,6 +60,9 @@ internal class SaleViewModel(
             SaleAction.Increment -> changeQuantity(Qty.of(1))
             SaleAction.Decrement -> changeQuantity(Qty.of(-1))
             SaleAction.Save -> save()
+            SaleAction.SellAvailable -> sellAvailable()
+            SaleAction.RecordProduction -> recordProduction()
+            SaleAction.DismissNotEnough -> mutableState.update { it.copy(notEnoughStock = null) }
             SaleAction.Back -> navigator.back()
         }
     }
@@ -74,18 +82,38 @@ internal class SaleViewModel(
         mutableState.update { it.copy(isSaving = true, hasError = false) }
         viewModelScope.launch {
             operations.createSale(NewSale(item.id, baseQty, current.priceType))
-                .onSuccess { navigator.navigate(OperationsRoute.SaleDone(it)) }
-                .onFailure { error -> onSaveFailed(item.id, baseQty, error) }
+                .onSuccess { navigator.replaceTop(OperationsRoute.SaleDone(it)) }
+                .onFailure(::onSaveFailed)
         }
     }
 
-    private fun onSaveFailed(itemId: String, requested: Qty, error: Throwable) {
-        mutableState.update { it.copy(isSaving = false) }
-        when ((error as? OperationException)?.error) {
-            is OperationError.NotEnoughStock -> navigator.navigate(
-                OperationsRoute.NotEnough(itemId = itemId, requestedQty = requested.milli),
+    private fun onSaveFailed(error: Throwable) {
+        val reason = (error as? OperationException)?.error
+        mutableState.update {
+            it.copy(
+                isSaving = false,
+                hasError = reason !is OperationError.NotEnoughStock,
+                notEnoughStock = (reason as? OperationError.NotEnoughStock)?.stock,
             )
-            else -> mutableState.update { it.copy(hasError = true) }
         }
+    }
+
+    private fun sellAvailable() {
+        val current = state.value
+        val item = current.selected ?: return
+        val stock = current.notEnoughStock?.takeIf { it.isPositive } ?: return
+        mutableState.update {
+            it.copy(
+                quantity = item.toSaleUnits(stock).formatAmount(maxFractionDigits = 3),
+                notEnoughStock = null,
+            )
+        }
+        save()
+    }
+
+    private fun recordProduction() {
+        val itemId = state.value.selected?.id
+        mutableState.update { it.copy(notEnoughStock = null) }
+        navigator.navigate(OperationsRoute.Production(itemId))
     }
 }

@@ -92,6 +92,17 @@ internal fun SaleScreen(state: SaleUiState, onAction: (SaleAction) -> Unit) {
         }
         if (state.selected != null) SaleFooter(state, onAction)
     }
+    val item = state.selected
+    val stock = state.notEnoughStock
+    if (item != null && stock != null) {
+        NotEnoughDialog(
+            item = item,
+            stock = stock,
+            requested = state.saleUnits,
+            canRecordProduction = state.canRecordProduction,
+            onAction = onAction,
+        )
+    }
 }
 
 @Composable

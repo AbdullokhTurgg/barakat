@@ -11,6 +11,27 @@ internal data class StockRowDto(
 )
 
 @Serializable
+internal data class SaleSummaryDto(
+    @Serializable(DecimalString::class)
+    @SerialName("total_amount") val totalAmount: String,
+    @SerialName("operation_lines") val lines: List<Line>,
+) {
+    @Serializable
+    data class Line(
+        @SerialName("item_id") val itemId: String,
+        @Serializable(DecimalString::class) val qty: String,
+        val items: Item,
+    )
+
+    @Serializable
+    data class Item(val name: String, @SerialName("base_unit") val baseUnit: String)
+
+    companion object {
+        const val COLUMNS = "total_amount, operation_lines(item_id, qty, items(name, base_unit))"
+    }
+}
+
+@Serializable
 internal data class SaleItemDto(
     val id: String,
     val name: String,

@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
@@ -61,7 +62,9 @@ fun QuantityInput(
                 textStyle = valueStyle,
                 cursorBrush = SolidColor(BarakatColors.Emerald500),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                modifier = Modifier.width(IntrinsicSize.Min),
+                modifier = Modifier
+                    .widthIn(min = 24.dp)
+                    .width(IntrinsicSize.Max),
             )
             Text(text = " $unit", style = valueStyle)
         }

@@ -6,5 +6,6 @@ interface Navigator {
 
     fun navigate(route: Route)
     fun back()
+    fun replaceTop(route: Route)
     fun resetTo(route: Route)
 }

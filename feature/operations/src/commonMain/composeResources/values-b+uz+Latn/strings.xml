@@ -15,4 +15,14 @@
     <string name="unit_kg">kg</string>
     <string name="unit_l">l</string>
     <string name="currency_amount">%1$s som</string>
+    <string name="not_enough_title">Omborda yetarli emas</string>
+    <string name="not_enough_text">Omborda faqat %1$s. Siz %2$s kiritdingiz. Balki bugungi ishlab chiqarish hali yozilmagandir.</string>
+    <string name="not_enough_production">Avval ishlab chiqarishni yozish</string>
+    <string name="not_enough_sell">%1$s sotish</string>
+    <string name="cancel">Bekor qilish</string>
+    <string name="sale_done_title">Savdo saqlandi</string>
+    <string name="sale_done_paid">Darhol toʻlandi</string>
+    <string name="sale_done_stock">Ombor: edi %1$s → boʻldi %2$s</string>
+    <string name="sale_done_more">Yana savdo</string>
+    <string name="sale_done_home">Bosh ekranga</string>
 </resources>

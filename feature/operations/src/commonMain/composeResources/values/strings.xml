@@ -15,4 +15,14 @@
     <string name="unit_kg">кг</string>
     <string name="unit_l">л</string>
     <string name="currency_amount">%1$s сом</string>
+    <string name="not_enough_title">Не хватает на складе</string>
+    <string name="not_enough_text">На складе только %1$s. Вы ввели %2$s. Возможно, сегодняшний выпуск ещё не записан.</string>
+    <string name="not_enough_production">Сначала записать выпуск</string>
+    <string name="not_enough_sell">Продать %1$s</string>
+    <string name="cancel">Отмена</string>
+    <string name="sale_done_title">Продажа сохранена</string>
+    <string name="sale_done_paid">Оплачено сразу</string>
+    <string name="sale_done_stock">Склад: было %1$s → стало %2$s</string>
+    <string name="sale_done_more">Ещё продажа</string>
+    <string name="sale_done_home">На главный экран</string>
 </resources>

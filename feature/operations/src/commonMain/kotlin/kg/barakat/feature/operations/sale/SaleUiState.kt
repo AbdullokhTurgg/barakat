@@ -18,6 +18,8 @@ internal data class SaleUiState(
     val isLoading: Boolean = true,
     val isSaving: Boolean = false,
     val hasError: Boolean = false,
+    val notEnoughStock: Qty? = null,
+    val canRecordProduction: Boolean = false,
 ) {
     val saleUnits: Qty get() = quantity.toQtyOrNull() ?: Qty.Zero
 
@@ -35,5 +37,8 @@ internal sealed interface SaleAction {
     data object Increment : SaleAction
     data object Decrement : SaleAction
     data object Save : SaleAction
+    data object SellAvailable : SaleAction
+    data object RecordProduction : SaleAction
+    data object DismissNotEnough : SaleAction
     data object Back : SaleAction
 }

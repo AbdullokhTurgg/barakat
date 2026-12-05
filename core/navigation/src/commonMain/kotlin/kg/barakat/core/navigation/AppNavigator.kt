@@ -46,6 +46,11 @@ internal class AppNavigator : Navigator {
         }
     }
 
+    override fun replaceTop(route: Route) {
+        val stack = stackOf(currentRoot)
+        if (stack.size > 1) stack[stack.lastIndex] = route else stack += route
+    }
+
     override fun resetTo(route: Route) {
         if (stacks.keys == setOf(route) && stacks[route] == listOf(route)) return
         stacks.clear()

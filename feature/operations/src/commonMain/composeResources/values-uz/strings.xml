@@ -15,4 +15,14 @@
     <string name="unit_kg">кг</string>
     <string name="unit_l">л</string>
     <string name="currency_amount">%1$s сом</string>
+    <string name="not_enough_title">Омборда етарли эмас</string>
+    <string name="not_enough_text">Омборда фақат %1$s. Сиз %2$s киритдингиз. Балки бугунги ишлаб чиқариш ҳали ёзилмагандир.</string>
+    <string name="not_enough_production">Аввал ишлаб чиқаришни ёзиш</string>
+    <string name="not_enough_sell">%1$s сотиш</string>
+    <string name="cancel">Бекор қилиш</string>
+    <string name="sale_done_title">Савдо сақланди</string>
+    <string name="sale_done_paid">Дарҳол тўланди</string>
+    <string name="sale_done_stock">Омбор: эди %1$s → бўлди %2$s</string>
+    <string name="sale_done_more">Яна савдо</string>
+    <string name="sale_done_home">Бош экранга</string>
 </resources>

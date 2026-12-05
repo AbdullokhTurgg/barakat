@@ -19,6 +19,7 @@ import kg.barakat.core.model.OperationException
 import kg.barakat.core.model.PriceType
 import kg.barakat.core.model.Qty
 import kg.barakat.core.model.SaleItem
+import kg.barakat.core.model.SaleSummary
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
@@ -81,6 +82,26 @@ internal class SupabaseOperationRepository(
         client.postgrest.rpc("create_operation", buildJsonObject { put("p", operation) })
             .decodeAs<String>()
     }
+
+    override suspend fun saleSummary(operationId: String): Result<SaleSummary> = runCatching {
+        val sale = client.from("operations")
+            .select(Columns.raw(SaleSummaryDto.COLUMNS)) { filter { eq("id", operationId) } }
+            .decodeSingle<SaleSummaryDto>()
+        val line = sale.lines.first()
+        SaleSummary(
+            itemName = line.items.name,
+            baseUnit = BaseUnit.entries.first { it.dbValue == line.items.baseUnit },
+            qty = line.qty.toQty(),
+            total = sale.totalAmount.toMoney(),
+            stockAfter = stockOf(line.itemId),
+        )
+    }
+
+    private suspend fun stockOf(itemId: String): Qty = client.postgrest
+        .rpc("get_stock", buildJsonObject { put("p_business", memberships.requireBusinessId()) })
+        .decodeList<StockRowDto>()
+        .firstOrNull { it.itemId == itemId }
+        ?.qty?.toQty() ?: Qty.Zero
 
     private inline fun <T> operationCall(block: () -> T): Result<T> = try {
         Result.success(block())
