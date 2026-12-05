@@ -14,7 +14,7 @@ import kg.barakat.core.designsystem.component.OperationRow
 import kg.barakat.core.designsystem.component.RowTone
 import kg.barakat.core.designsystem.resources.ic_clock
 import kg.barakat.core.designsystem.resources.ic_plus
-import kg.barakat.feature.onboarding.component.ChipFlow
+import kg.barakat.core.ui.component.ChipFlow
 import kg.barakat.feature.onboarding.component.HintText
 import kg.barakat.feature.onboarding.component.OnboardingStepScaffold
 import kg.barakat.feature.onboarding.resources.Res

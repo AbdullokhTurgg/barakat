@@ -1,0 +1,25 @@
+<resources>
+    <string name="stock_title">Склад</string>
+    <string name="stock_search">Найти позицию</string>
+    <string name="stock_all">Все %1$d</string>
+    <string name="stock_raw">Сырьё</string>
+    <string name="stock_goods">Товары</string>
+    <string name="stock_low_filter">Мало %1$d</string>
+    <string name="stock_low">мало</string>
+    <string name="stock_use">расход %1$s в день</string>
+    <string name="stock_empty_title">Добавьте первый товар</string>
+    <string name="stock_empty_hint">Barakat будет следить за остатками сам</string>
+    <string name="stock_add">Добавить товар</string>
+    <string name="stock_receipt">Приход</string>
+    <string name="stock_load_error">Не удалось загрузить склад. Проверьте интернет.</string>
+    <plurals name="stock_days_left">
+        <item quantity="one">Хватит на %1$d день</item>
+        <item quantity="few">Хватит на %1$d дня</item>
+        <item quantity="many">Хватит на %1$d дней</item>
+        <item quantity="other">Хватит на %1$d дня</item>
+    </plurals>
+    <string name="item_new_title">Новая позиция</string>
+    <string name="kind_goods">Товар</string>
+    <string name="kind_raw">Сырьё</string>
+    <string name="item_save_error">Не получилось сохранить. Проверьте интернет и попробуйте ещё раз</string>
+</resources>

@@ -1,0 +1,52 @@
+<resources>
+    <string name="item_buy_as">Sotib olaman</string>
+    <string name="item_content">Ichida qancha</string>
+    <string name="item_price">Bittasining narxi</string>
+    <string name="item_on_hand">Hozir bor</string>
+    <string name="item_sale_price">1 %1$s sotish narxi</string>
+    <string name="item_custom_unit">Nomi</string>
+    <string name="unit_bag">Qop</string>
+    <string name="unit_pack">Pachka</string>
+    <string name="unit_box">Quti</string>
+    <string name="unit_canister">Kanistr</string>
+    <string name="unit_crate">Yashik</string>
+    <string name="unit_bottle">Shisha</string>
+    <string name="unit_piece">Dona</string>
+    <string name="unit_custom">Boshqa</string>
+    <string name="measure_kg">kg</string>
+    <string name="measure_g">g</string>
+    <string name="measure_l">l</string>
+    <string name="measure_ml">ml</string>
+    <string name="measure_pcs">dona</string>
+    <string name="item_name">Nomi</string>
+    <string name="item_save">Saqlash</string>
+    <string name="item_cancel">Bekor qilish</string>
+    <plurals name="count_bag">
+        <item quantity="one">%1$s qop</item>
+        <item quantity="other">%1$s qop</item>
+    </plurals>
+    <plurals name="count_pack">
+        <item quantity="one">%1$s pachka</item>
+        <item quantity="other">%1$s pachka</item>
+    </plurals>
+    <plurals name="count_box">
+        <item quantity="one">%1$s quti</item>
+        <item quantity="other">%1$s quti</item>
+    </plurals>
+    <plurals name="count_canister">
+        <item quantity="one">%1$s kanistr</item>
+        <item quantity="other">%1$s kanistr</item>
+    </plurals>
+    <plurals name="count_crate">
+        <item quantity="one">%1$s yashik</item>
+        <item quantity="other">%1$s yashik</item>
+    </plurals>
+    <plurals name="count_bottle">
+        <item quantity="one">%1$s shisha</item>
+        <item quantity="other">%1$s shisha</item>
+    </plurals>
+    <plurals name="count_piece">
+        <item quantity="one">%1$s dona</item>
+        <item quantity="other">%1$s dona</item>
+    </plurals>
+</resources>

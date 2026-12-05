@@ -39,6 +39,7 @@ include(":core:data")
 include(":core:auth")
 include(":core:designsystem")
 include(":core:navigation")
+include(":core:ui")
 
 include(":feature:onboarding")
 include(":feature:home")

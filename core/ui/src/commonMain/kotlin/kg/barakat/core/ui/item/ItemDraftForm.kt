@@ -1,36 +1,37 @@
-package kg.barakat.feature.onboarding.items
+package kg.barakat.core.ui.item
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import kg.barakat.core.designsystem.Barakat
+import kg.barakat.core.designsystem.BarakatColors
 import kg.barakat.core.designsystem.component.BarakatButton
 import kg.barakat.core.designsystem.component.BarakatButtonStyle
 import kg.barakat.core.designsystem.component.Chip
 import kg.barakat.core.designsystem.component.TextFieldCard
 import kg.barakat.core.model.MeasureUnit
 import kg.barakat.core.model.PurchaseUnit
-import kg.barakat.feature.onboarding.component.ChipFlow
-import kg.barakat.feature.onboarding.component.HintText
-import kg.barakat.feature.onboarding.resources.Res
-import kg.barakat.feature.onboarding.resources.item_buy_as
-import kg.barakat.feature.onboarding.resources.item_cancel
-import kg.barakat.feature.onboarding.resources.item_content
-import kg.barakat.feature.onboarding.resources.item_custom_unit
-import kg.barakat.feature.onboarding.resources.item_name
-import kg.barakat.feature.onboarding.resources.item_on_hand
-import kg.barakat.feature.onboarding.resources.item_price
-import kg.barakat.feature.onboarding.resources.item_sale_price
-import kg.barakat.feature.onboarding.resources.item_save
-import kg.barakat.feature.onboarding.resources.unit_custom
+import kg.barakat.core.ui.component.ChipFlow
+import kg.barakat.core.ui.resources.Res
+import kg.barakat.core.ui.resources.item_buy_as
+import kg.barakat.core.ui.resources.item_cancel
+import kg.barakat.core.ui.resources.item_content
+import kg.barakat.core.ui.resources.item_custom_unit
+import kg.barakat.core.ui.resources.item_name
+import kg.barakat.core.ui.resources.item_on_hand
+import kg.barakat.core.ui.resources.item_price
+import kg.barakat.core.ui.resources.item_sale_price
+import kg.barakat.core.ui.resources.item_save
+import kg.barakat.core.ui.resources.unit_custom
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
-internal fun ItemDraftForm(
+fun ItemDraftForm(
     draft: ItemDraft,
     asksSalePrice: Boolean,
     canSave: Boolean,
@@ -45,7 +46,11 @@ internal fun ItemDraftForm(
             value = draft.name,
             onValueChange = { onChange(draft.copy(name = it)) },
         )
-        HintText(stringResource(Res.string.item_buy_as))
+        Text(
+            text = stringResource(Res.string.item_buy_as),
+            style = Barakat.type.body,
+            color = BarakatColors.InkMuted,
+        )
         PurchaseUnitChips(draft = draft, onChange = onChange)
         if (draft.preset == null) {
             TextFieldCard(

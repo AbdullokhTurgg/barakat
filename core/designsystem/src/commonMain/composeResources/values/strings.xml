@@ -13,4 +13,9 @@
     <string name="month_11">ноября</string>
     <string name="month_12">декабря</string>
     <string name="day_month">%1$d %2$s</string>
+    <string name="unit_pcs">шт</string>
+    <string name="unit_g">г</string>
+    <string name="unit_kg">кг</string>
+    <string name="unit_ml">мл</string>
+    <string name="unit_l">л</string>
 </resources>

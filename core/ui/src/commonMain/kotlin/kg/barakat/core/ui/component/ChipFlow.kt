@@ -1,4 +1,4 @@
-package kg.barakat.feature.onboarding.component
+package kg.barakat.core.ui.component
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.FlowRow
@@ -8,7 +8,7 @@ import androidx.compose.ui.Modifier
 import kg.barakat.core.designsystem.Barakat
 
 @Composable
-internal fun ChipFlow(modifier: Modifier = Modifier, content: @Composable FlowRowScope.() -> Unit) {
+fun ChipFlow(modifier: Modifier = Modifier, content: @Composable FlowRowScope.() -> Unit) {
     FlowRow(
         horizontalArrangement = Arrangement.spacedBy(Barakat.spacing.s2),
         verticalArrangement = Arrangement.spacedBy(Barakat.spacing.s2),

@@ -1,4 +1,4 @@
-package kg.barakat.feature.onboarding.items
+package kg.barakat.core.ui.item
 
 import androidx.compose.runtime.Immutable
 import kg.barakat.core.common.format.toMoneyOrNull
@@ -10,7 +10,7 @@ import kg.barakat.core.model.PurchaseUnit
 import kg.barakat.core.model.Qty
 
 @Immutable
-internal data class ItemDraft(
+data class ItemDraft(
     val name: String = "",
     val preset: PurchaseUnit.Preset? = PurchaseUnit.Preset.Bag,
     val customUnit: String = "",

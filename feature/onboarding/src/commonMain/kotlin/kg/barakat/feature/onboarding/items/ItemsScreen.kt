@@ -13,7 +13,9 @@ import kg.barakat.core.designsystem.resources.Res as DesignRes
 import kg.barakat.core.designsystem.resources.ic_plus
 import kg.barakat.core.model.BusinessType
 import kg.barakat.core.model.ItemKind
-import kg.barakat.feature.onboarding.component.ChipFlow
+import kg.barakat.core.ui.component.ChipFlow
+import kg.barakat.core.ui.item.ItemDraft
+import kg.barakat.core.ui.item.ItemDraftForm
 import kg.barakat.feature.onboarding.component.OnboardingStepScaffold
 import kg.barakat.feature.onboarding.resources.Res
 import kg.barakat.feature.onboarding.resources.business_save_error

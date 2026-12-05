@@ -1,0 +1,52 @@
+<resources>
+    <string name="item_buy_as">Сотиб оламан</string>
+    <string name="item_content">Ичида қанча</string>
+    <string name="item_price">Биттасининг нархи</string>
+    <string name="item_on_hand">Ҳозир бор</string>
+    <string name="item_sale_price">1 %1$s сотиш нархи</string>
+    <string name="item_custom_unit">Номи</string>
+    <string name="unit_bag">Қоп</string>
+    <string name="unit_pack">Пачка</string>
+    <string name="unit_box">Қути</string>
+    <string name="unit_canister">Канистр</string>
+    <string name="unit_crate">Яшик</string>
+    <string name="unit_bottle">Шиша</string>
+    <string name="unit_piece">Дона</string>
+    <string name="unit_custom">Бошқа</string>
+    <string name="measure_kg">кг</string>
+    <string name="measure_g">г</string>
+    <string name="measure_l">л</string>
+    <string name="measure_ml">мл</string>
+    <string name="measure_pcs">дона</string>
+    <string name="item_name">Номи</string>
+    <string name="item_save">Сақлаш</string>
+    <string name="item_cancel">Бекор қилиш</string>
+    <plurals name="count_bag">
+        <item quantity="one">%1$s қоп</item>
+        <item quantity="other">%1$s қоп</item>
+    </plurals>
+    <plurals name="count_pack">
+        <item quantity="one">%1$s пачка</item>
+        <item quantity="other">%1$s пачка</item>
+    </plurals>
+    <plurals name="count_box">
+        <item quantity="one">%1$s қути</item>
+        <item quantity="other">%1$s қути</item>
+    </plurals>
+    <plurals name="count_canister">
+        <item quantity="one">%1$s канистр</item>
+        <item quantity="other">%1$s канистр</item>
+    </plurals>
+    <plurals name="count_crate">
+        <item quantity="one">%1$s яшик</item>
+        <item quantity="other">%1$s яшик</item>
+    </plurals>
+    <plurals name="count_bottle">
+        <item quantity="one">%1$s шиша</item>
+        <item quantity="other">%1$s шиша</item>
+    </plurals>
+    <plurals name="count_piece">
+        <item quantity="one">%1$s дона</item>
+        <item quantity="other">%1$s дона</item>
+    </plurals>
+</resources>

@@ -1,0 +1,66 @@
+<resources>
+    <string name="item_buy_as">Покупаю</string>
+    <string name="item_content">Сколько внутри</string>
+    <string name="item_price">Цена за одну</string>
+    <string name="item_on_hand">Сейчас есть</string>
+    <string name="item_sale_price">Цена продажи за 1 %1$s</string>
+    <string name="item_custom_unit">Как называется</string>
+    <string name="unit_bag">Мешок</string>
+    <string name="unit_pack">Пачка</string>
+    <string name="unit_box">Коробка</string>
+    <string name="unit_canister">Канистра</string>
+    <string name="unit_crate">Ящик</string>
+    <string name="unit_bottle">Бутылка</string>
+    <string name="unit_piece">Штука</string>
+    <string name="unit_custom">Своя</string>
+    <string name="measure_kg">кг</string>
+    <string name="measure_g">г</string>
+    <string name="measure_l">л</string>
+    <string name="measure_ml">мл</string>
+    <string name="measure_pcs">шт</string>
+    <string name="item_name">Название</string>
+    <string name="item_save">Сохранить</string>
+    <string name="item_cancel">Отмена</string>
+    <plurals name="count_bag">
+        <item quantity="one">%1$s мешок</item>
+        <item quantity="few">%1$s мешка</item>
+        <item quantity="many">%1$s мешков</item>
+        <item quantity="other">%1$s мешка</item>
+    </plurals>
+    <plurals name="count_pack">
+        <item quantity="one">%1$s пачка</item>
+        <item quantity="few">%1$s пачки</item>
+        <item quantity="many">%1$s пачек</item>
+        <item quantity="other">%1$s пачки</item>
+    </plurals>
+    <plurals name="count_box">
+        <item quantity="one">%1$s коробка</item>
+        <item quantity="few">%1$s коробки</item>
+        <item quantity="many">%1$s коробок</item>
+        <item quantity="other">%1$s коробки</item>
+    </plurals>
+    <plurals name="count_canister">
+        <item quantity="one">%1$s канистра</item>
+        <item quantity="few">%1$s канистры</item>
+        <item quantity="many">%1$s канистр</item>
+        <item quantity="other">%1$s канистры</item>
+    </plurals>
+    <plurals name="count_crate">
+        <item quantity="one">%1$s ящик</item>
+        <item quantity="few">%1$s ящика</item>
+        <item quantity="many">%1$s ящиков</item>
+        <item quantity="other">%1$s ящика</item>
+    </plurals>
+    <plurals name="count_bottle">
+        <item quantity="one">%1$s бутылка</item>
+        <item quantity="few">%1$s бутылки</item>
+        <item quantity="many">%1$s бутылок</item>
+        <item quantity="other">%1$s бутылки</item>
+    </plurals>
+    <plurals name="count_piece">
+        <item quantity="one">%1$s штука</item>
+        <item quantity="few">%1$s штуки</item>
+        <item quantity="many">%1$s штук</item>
+        <item quantity="other">%1$s штуки</item>
+    </plurals>
+</resources>

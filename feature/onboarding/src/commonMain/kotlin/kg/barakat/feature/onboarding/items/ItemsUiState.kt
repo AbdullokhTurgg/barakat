@@ -3,6 +3,7 @@ package kg.barakat.feature.onboarding.items
 import androidx.compose.runtime.Immutable
 import kg.barakat.core.model.BusinessType
 import kg.barakat.core.model.NewStockItem
+import kg.barakat.core.ui.item.ItemDraft
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 

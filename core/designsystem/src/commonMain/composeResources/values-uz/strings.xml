@@ -13,4 +13,9 @@
     <string name="month_12">декабр</string>
     <string name="day_month">%1$d %2$s</string>
     <string name="back">Орқага</string>
+    <string name="unit_pcs">дона</string>
+    <string name="unit_g">г</string>
+    <string name="unit_kg">кг</string>
+    <string name="unit_ml">мл</string>
+    <string name="unit_l">л</string>
 </resources>

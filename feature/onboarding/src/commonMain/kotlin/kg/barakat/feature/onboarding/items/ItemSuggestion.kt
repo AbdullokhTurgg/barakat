@@ -3,6 +3,7 @@ package kg.barakat.feature.onboarding.items
 import kg.barakat.core.model.BusinessType
 import kg.barakat.core.model.MeasureUnit
 import kg.barakat.core.model.PurchaseUnit.Preset
+import kg.barakat.core.ui.item.ItemDraft
 
 internal enum class ItemSuggestion(
     val businessType: BusinessType,

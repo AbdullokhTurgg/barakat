@@ -1,0 +1,23 @@
+<resources>
+    <string name="stock_title">Ombor</string>
+    <string name="stock_search">Pozitsiyani topish</string>
+    <string name="stock_all">Hammasi %1$d</string>
+    <string name="stock_raw">Xomashyo</string>
+    <string name="stock_goods">Tovarlar</string>
+    <string name="stock_low_filter">Kam %1$d</string>
+    <string name="stock_low">kam</string>
+    <string name="stock_use">kuniga %1$s sarf</string>
+    <string name="stock_empty_title">Birinchi tovarni qoʻshing</string>
+    <string name="stock_empty_hint">Barakat qoldiqlarni oʻzi kuzatib boradi</string>
+    <string name="stock_add">Tovar qoʻshish</string>
+    <string name="stock_receipt">Kirim</string>
+    <string name="stock_load_error">Omborni yuklab boʻlmadi. Internetni tekshiring.</string>
+    <plurals name="stock_days_left">
+        <item quantity="one">%1$d kunga yetadi</item>
+        <item quantity="other">%1$d kunga yetadi</item>
+    </plurals>
+    <string name="item_new_title">Yangi pozitsiya</string>
+    <string name="kind_goods">Tovar</string>
+    <string name="kind_raw">Xomashyo</string>
+    <string name="item_save_error">Saqlab boʻlmadi. Internetni tekshiring va qayta urinib koʻring</string>
+</resources>

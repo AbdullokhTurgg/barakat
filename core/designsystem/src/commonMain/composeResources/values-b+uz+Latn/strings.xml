@@ -13,4 +13,9 @@
     <string name="month_12">dekabr</string>
     <string name="day_month">%1$d-%2$s</string>
     <string name="back">Orqaga</string>
+    <string name="unit_pcs">dona</string>
+    <string name="unit_g">g</string>
+    <string name="unit_kg">kg</string>
+    <string name="unit_ml">ml</string>
+    <string name="unit_l">l</string>
 </resources>

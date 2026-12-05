@@ -18,13 +18,16 @@ import kg.barakat.core.designsystem.Barakat
 import kg.barakat.core.designsystem.BarakatColors
 import kg.barakat.core.designsystem.component.IconBadge
 import kg.barakat.core.designsystem.component.RowTone
+import kg.barakat.core.designsystem.resources.Res as DesignRes
 import kg.barakat.core.designsystem.resources.ic_package
 import kg.barakat.core.model.NewStockItem
+import kg.barakat.core.ui.item.measureAmount
+import kg.barakat.core.ui.item.purchaseCount
+import kg.barakat.core.ui.item.purchaseUnitName
 import kg.barakat.feature.onboarding.resources.Res
 import kg.barakat.feature.onboarding.resources.currency_amount
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
-import kg.barakat.core.designsystem.resources.Res as DesignRes
 
 @Composable
 internal fun SavedItemRow(item: NewStockItem, modifier: Modifier = Modifier) {

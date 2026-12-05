@@ -20,12 +20,12 @@ import kg.barakat.core.designsystem.component.OperationRow
 import kg.barakat.core.designsystem.component.RowTone
 import kg.barakat.core.designsystem.component.Stepper
 import kg.barakat.core.designsystem.component.cardShadow
+import kg.barakat.core.designsystem.format.qtyText
+import kg.barakat.core.designsystem.resources.Res as DesignRes
 import kg.barakat.core.designsystem.resources.ic_package
 import kg.barakat.core.model.StockComponent
-import kg.barakat.feature.onboarding.items.baseAmount
-import kg.barakat.feature.onboarding.items.purchaseUnitName
+import kg.barakat.core.ui.item.purchaseUnitName
 import org.jetbrains.compose.resources.vectorResource
-import kg.barakat.core.designsystem.resources.Res as DesignRes
 
 @Composable
 internal fun ActiveRecipeRow(
@@ -62,7 +62,7 @@ internal fun ActiveRecipeRow(
             }
         }
         Stepper(
-            value = baseAmount(row.qty, row.component.baseUnit),
+            value = qtyText(row.qty, row.component.baseUnit),
             onDecrement = onDecrement,
             onIncrement = onIncrement,
         )
@@ -76,7 +76,7 @@ internal fun RecipeRowItem(row: RecipeRow, onClick: () -> Unit) {
         tone = RowTone.Neutral,
         title = row.component.name,
         subtitle = componentPack(row.component),
-        amount = baseAmount(row.qty, row.component.baseUnit),
+        amount = qtyText(row.qty, row.component.baseUnit),
         onClick = onClick,
     )
 }
@@ -84,6 +84,6 @@ internal fun RecipeRowItem(row: RecipeRow, onClick: () -> Unit) {
 @Composable
 private fun componentPack(component: StockComponent): String {
     val unit = component.purchaseUnit?.let { purchaseUnitName(it) }
-    val size = component.baseUnitsPerPurchaseUnit?.let { baseAmount(it, component.baseUnit) }
+    val size = component.baseUnitsPerPurchaseUnit?.let { qtyText(it, component.baseUnit) }
     return listOfNotNull(unit, size).joinToString(" · ")
 }
