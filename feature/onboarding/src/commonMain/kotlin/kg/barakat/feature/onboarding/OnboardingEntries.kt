@@ -13,6 +13,7 @@ import kg.barakat.feature.onboarding.ready.ReadyRoute
 import kg.barakat.feature.onboarding.recipe.RecipeRoute
 import kg.barakat.feature.onboarding.language.LanguageRoute
 import kg.barakat.feature.onboarding.login.LoginRoute
+import kg.barakat.feature.onboarding.pinlock.PinLockRoute
 import kg.barakat.feature.onboarding.splash.SplashScreen
 import kg.barakat.feature.onboarding.worker.WorkerLoginRoute
 import org.koin.core.annotation.Named
@@ -34,5 +35,6 @@ internal class OnboardingEntries : FeatureEntries {
         entry<OnboardingRoute.Invite> { InviteRoute() }
         entry<OnboardingRoute.Ready> { ReadyRoute() }
         entry<OnboardingRoute.WorkerLogin> { WorkerLoginRoute() }
+        entry<OnboardingRoute.PinLock> { PinLockRoute() }
     }
 }

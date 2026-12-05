@@ -188,4 +188,7 @@
     <string name="worker_error_pin">Неверный PIN</string>
     <string name="worker_error_locked">Слишком много неверных PIN. Попробуйте через 15 минут или попросите хозяина сбросить PIN.</string>
     <string name="worker_error_attempts">Слишком много попыток. Подождите 15 минут.</string>
+    <string name="pin_lock_hint">Чтобы никто другой не открыл ваш Barakat</string>
+    <string name="pin_lock_forgot">Забыли PIN? Попросите у хозяина новый код.</string>
+    <string name="pin_lock_other_code">Войти с другим кодом</string>
 </resources>

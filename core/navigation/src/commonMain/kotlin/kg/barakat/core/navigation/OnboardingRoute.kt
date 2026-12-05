@@ -15,4 +15,5 @@ sealed interface OnboardingRoute : Route {
     @Serializable data object Invite : OnboardingRoute
     @Serializable data object Ready : OnboardingRoute
     @Serializable data object WorkerLogin : OnboardingRoute
+    @Serializable data object PinLock : OnboardingRoute
 }

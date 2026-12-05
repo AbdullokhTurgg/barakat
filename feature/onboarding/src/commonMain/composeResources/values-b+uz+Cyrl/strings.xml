@@ -161,4 +161,7 @@
     <string name="worker_error_pin">PIN нотўғри</string>
     <string name="worker_error_locked">Жуда кўп нотўғри PIN. 15 дақиқадан кейин уриниб кўринг ёки хўжайиндан PIN’ни тиклашни сўранг.</string>
     <string name="worker_error_attempts">Жуда кўп уриниш. 15 дақиқа кутинг.</string>
+    <string name="pin_lock_hint">Barakat’ингизни бошқа ҳеч ким очмаслиги учун</string>
+    <string name="pin_lock_forgot">PIN’ни унутдингизми? Хўжайиндан янги код сўранг.</string>
+    <string name="pin_lock_other_code">Бошқа код билан кириш</string>
 </resources>

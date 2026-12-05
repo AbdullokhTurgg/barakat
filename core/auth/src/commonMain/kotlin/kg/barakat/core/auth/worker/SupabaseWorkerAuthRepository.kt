@@ -5,6 +5,7 @@ import io.github.jan.supabase.auth.auth
 import io.github.jan.supabase.exceptions.HttpRequestException
 import io.github.jan.supabase.exceptions.RestException
 import io.github.jan.supabase.postgrest.postgrest
+import kg.barakat.core.auth.pin.PinStore
 import kg.barakat.core.data.membership.MembershipRepository
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
@@ -14,6 +15,7 @@ import org.koin.core.annotation.Single
 internal class SupabaseWorkerAuthRepository(
     private val client: SupabaseClient,
     private val memberships: MembershipRepository,
+    private val pinStore: PinStore,
 ) : WorkerAuthRepository {
 
     override suspend fun preview(code: String): Result<InvitePreview> = attempt {
@@ -36,10 +38,11 @@ internal class SupabaseWorkerAuthRepository(
             .first()
         result.error?.let { throw WorkerAuthException(it.toWorkerAuthError()) }
         memberships.current(refresh = true)
-        Unit
+        pinStore.save(pin)
     }
 
     override suspend fun cancel() {
+        pinStore.clear()
         if (client.auth.currentUserOrNull()?.isAnonymous == true) client.auth.signOut()
     }
 

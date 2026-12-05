@@ -11,6 +11,9 @@ kotlin {
             implementation(projects.core.data)
             implementation(libs.koin.compose)
             api(projects.core.model)
+            implementation(libs.multiplatform.settings)
+            implementation(libs.kotlincrypto.sha2)
+            implementation(libs.kotlincrypto.random)
         }
     }
 }

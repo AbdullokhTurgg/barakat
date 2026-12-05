@@ -161,4 +161,7 @@
     <string name="worker_error_pin">PIN notoʻgʻri</string>
     <string name="worker_error_locked">Juda koʻp notoʻgʻri PIN. 15 daqiqadan keyin urinib koʻring yoki xoʻjayindan PIN’ni tiklashni soʻrang.</string>
     <string name="worker_error_attempts">Juda koʻp urinish. 15 daqiqa kuting.</string>
+    <string name="pin_lock_hint">Barakat’ingizni boshqa hech kim ochmasligi uchun</string>
+    <string name="pin_lock_forgot">PIN’ni unutdingizmi? Xoʻjayindan yangi kod soʻrang.</string>
+    <string name="pin_lock_other_code">Boshqa kod bilan kirish</string>
 </resources>
