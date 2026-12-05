@@ -1,5 +1,6 @@
 package kg.barakat.core.designsystem.component
 
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -16,6 +17,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -75,19 +77,25 @@ private fun BottomNavTab(
     onClick: () -> Unit,
     modifier: Modifier,
 ) {
-    val color = if (selected) BarakatColors.Emerald700 else BarakatColors.InkMuted
+    val color by animateColorAsState(
+        if (selected) BarakatColors.Emerald700 else BarakatColors.InkMuted,
+    )
+    val pill by animateColorAsState(if (selected) BarakatColors.Emerald100 else Color.Transparent)
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(3.dp),
-        modifier = modifier.selectable(selected = selected, role = Role.Tab, onClick = onClick),
+        modifier = modifier.selectable(
+            selected = selected,
+            interactionSource = null,
+            indication = null,
+            role = Role.Tab,
+            onClick = onClick,
+        ),
     ) {
         Box(
             contentAlignment = Alignment.Center,
             modifier = Modifier
-                .background(
-                    color = if (selected) BarakatColors.Emerald100 else Color.Transparent,
-                    shape = RoundedCornerShape(BarakatRadius.pill),
-                )
+                .background(color = pill, shape = RoundedCornerShape(BarakatRadius.pill))
                 .padding(horizontal = 14.dp, vertical = 3.dp),
         ) {
             Icon(

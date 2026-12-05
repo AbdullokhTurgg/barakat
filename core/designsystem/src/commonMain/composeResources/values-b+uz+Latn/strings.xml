@@ -1,0 +1,16 @@
+<resources>
+    <string name="month_1">yanvar</string>
+    <string name="month_2">fevral</string>
+    <string name="month_3">mart</string>
+    <string name="month_4">aprel</string>
+    <string name="month_5">may</string>
+    <string name="month_6">iyun</string>
+    <string name="month_7">iyul</string>
+    <string name="month_8">avgust</string>
+    <string name="month_9">sentabr</string>
+    <string name="month_10">oktabr</string>
+    <string name="month_11">noyabr</string>
+    <string name="month_12">dekabr</string>
+    <string name="day_month">%1$d-%2$s</string>
+    <string name="back">Orqaga</string>
+</resources>

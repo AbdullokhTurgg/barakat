@@ -1,7 +1,11 @@
 package kg.barakat.core.designsystem
 
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.ripple.RippleAlpha
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.LocalRippleConfiguration
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RippleConfiguration
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.Typography
 import androidx.compose.material3.lightColorScheme
@@ -125,6 +129,17 @@ private val LightScheme = lightColorScheme(
     onErrorContainer = BarakatColors.Danger500,
 )
 
+@OptIn(ExperimentalMaterial3Api::class)
+private val BarakatRipple = RippleConfiguration(
+    color = BarakatColors.Emerald700,
+    rippleAlpha = RippleAlpha(
+        draggedAlpha = 0.08f,
+        focusedAlpha = 0.08f,
+        hoveredAlpha = 0.04f,
+        pressedAlpha = 0.10f,
+    ),
+)
+
 private val BarakatShapes = Shapes(
     extraSmall = RoundedCornerShape(BarakatRadius.sm),
     small = RoundedCornerShape(BarakatRadius.sm),
@@ -139,6 +154,7 @@ fun BarakatTheme(content: @Composable () -> Unit) {
     CompositionLocalProvider(
         LocalBarakatSpacing provides BarakatSpacing(),
         LocalBarakatType provides type,
+        LocalRippleConfiguration provides BarakatRipple,
     ) {
         MaterialTheme(
             colorScheme = LightScheme,

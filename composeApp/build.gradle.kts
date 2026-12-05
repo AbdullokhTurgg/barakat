@@ -31,3 +31,7 @@ kotlin {
         }
     }
 }
+
+compose.resources {
+    packageOfResClass = "kg.barakat.resources"
+}

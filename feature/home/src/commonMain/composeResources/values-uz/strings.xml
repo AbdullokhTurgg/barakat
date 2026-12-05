@@ -1,0 +1,13 @@
+<resources>
+    <string name="home_greeting">Ассалому алайкум, %1$s</string>
+    <string name="home_profit_today">Бугунги соф фойда</string>
+    <string name="home_vs_yesterday">кечагига нисбатан %1$s</string>
+    <string name="home_revenue">Тушум</string>
+    <string name="home_cost">Таннарх</string>
+    <string name="home_expenses">Харажатлар</string>
+    <string name="home_new_sale">Янги савдо</string>
+    <string name="home_empty">Биринчи савдони киритинг — фойда ўзи ҳисобланади.</string>
+    <string name="currency">сом</string>
+    <string name="home_settings">Созламалар</string>
+    <string name="home_load_error">Маълумотларни юклаб бўлмади. Интернетни текширинг.</string>
+</resources>

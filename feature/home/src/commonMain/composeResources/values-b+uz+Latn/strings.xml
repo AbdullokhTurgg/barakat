@@ -1,0 +1,13 @@
+<resources>
+    <string name="home_greeting">Assalomu alaykum, %1$s</string>
+    <string name="home_profit_today">Bugungi sof foyda</string>
+    <string name="home_vs_yesterday">kechagiga nisbatan %1$s</string>
+    <string name="home_revenue">Tushum</string>
+    <string name="home_cost">Tannarx</string>
+    <string name="home_expenses">Xarajatlar</string>
+    <string name="home_new_sale">Yangi savdo</string>
+    <string name="home_empty">Birinchi savdoni kiriting — foyda oʻzi hisoblanadi.</string>
+    <string name="currency">som</string>
+    <string name="home_settings">Sozlamalar</string>
+    <string name="home_load_error">Maʼlumotlarni yuklab boʻlmadi. Internetni tekshiring.</string>
+</resources>

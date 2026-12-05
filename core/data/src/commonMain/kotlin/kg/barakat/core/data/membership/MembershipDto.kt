@@ -10,6 +10,7 @@ import kotlinx.serialization.Serializable
 internal data class MembershipDto(
     @SerialName("business_id") val businessId: String,
     val role: String,
+    @SerialName("display_name") val displayName: String,
     @SerialName("businesses") val business: BusinessDto,
 ) {
     @Serializable
@@ -18,6 +19,7 @@ internal data class MembershipDto(
     fun toMembership() = Membership(
         businessId = businessId,
         businessName = business.name,
+        displayName = displayName,
         role = if (role == "owner") Role.Owner else Role.Worker,
         businessType = when (business.type) {
             "service" -> BusinessType.Service
@@ -27,6 +29,6 @@ internal data class MembershipDto(
     )
 
     companion object {
-        const val COLUMNS = "business_id, role, businesses(type, name)"
+        const val COLUMNS = "business_id, role, display_name, businesses(type, name)"
     }
 }

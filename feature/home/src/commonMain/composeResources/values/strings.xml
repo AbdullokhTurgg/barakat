@@ -1,0 +1,13 @@
+<resources>
+    <string name="home_greeting">Ассалому алайкум, %1$s</string>
+    <string name="home_profit_today">Чистая прибыль сегодня</string>
+    <string name="home_vs_yesterday">%1$s ко вчера</string>
+    <string name="home_revenue">Выручка</string>
+    <string name="home_cost">Себестоимость</string>
+    <string name="home_expenses">Расходы</string>
+    <string name="home_new_sale">Новая продажа</string>
+    <string name="home_empty">Внесите первую продажу — прибыль посчитается сама.</string>
+    <string name="currency">сом</string>
+    <string name="home_settings">Настройки</string>
+    <string name="home_load_error">Не удалось загрузить данные. Проверьте интернет.</string>
+</resources>

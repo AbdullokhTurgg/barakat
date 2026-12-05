@@ -8,6 +8,7 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             api(libs.navigation3.runtime)
+            implementation(libs.navigation3.ui)
         }
     }
 }

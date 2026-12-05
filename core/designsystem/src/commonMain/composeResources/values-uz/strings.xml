@@ -1,0 +1,16 @@
+<resources>
+    <string name="month_1">январ</string>
+    <string name="month_2">феврал</string>
+    <string name="month_3">март</string>
+    <string name="month_4">апрел</string>
+    <string name="month_5">май</string>
+    <string name="month_6">июн</string>
+    <string name="month_7">июл</string>
+    <string name="month_8">август</string>
+    <string name="month_9">сентябр</string>
+    <string name="month_10">октябр</string>
+    <string name="month_11">ноябр</string>
+    <string name="month_12">декабр</string>
+    <string name="day_month">%1$d %2$s</string>
+    <string name="back">Орқага</string>
+</resources>

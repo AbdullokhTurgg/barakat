@@ -1,5 +1,6 @@
 package kg.barakat.core.data.item
 
+import kg.barakat.core.data.remote.DecimalString
 import kg.barakat.core.data.remote.toMoney
 import kg.barakat.core.data.remote.toQty
 import kg.barakat.core.model.BaseUnit
@@ -14,11 +15,15 @@ internal data class ComponentDto(
     val name: String,
     @SerialName("base_unit") val baseUnit: String,
     @SerialName("purchase_unit_name") val purchaseUnitName: String? = null,
+    @Serializable(DecimalString::class)
     @SerialName("purchase_unit_size") val purchaseUnitSize: String? = null,
     @SerialName("item_costs") val cost: CostDto? = null,
 ) {
     @Serializable
-    data class CostDto(@SerialName("last_purchase_price") val lastPurchasePrice: String? = null)
+    data class CostDto(
+        @Serializable(DecimalString::class)
+        @SerialName("last_purchase_price") val lastPurchasePrice: String? = null,
+    )
 
     fun toComponent() = StockComponent(
         id = id,

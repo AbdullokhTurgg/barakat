@@ -1,3 +1,16 @@
 <resources>
     <string name="back">Назад</string>
+    <string name="month_1">января</string>
+    <string name="month_2">февраля</string>
+    <string name="month_3">марта</string>
+    <string name="month_4">апреля</string>
+    <string name="month_5">мая</string>
+    <string name="month_6">июня</string>
+    <string name="month_7">июля</string>
+    <string name="month_8">августа</string>
+    <string name="month_9">сентября</string>
+    <string name="month_10">октября</string>
+    <string name="month_11">ноября</string>
+    <string name="month_12">декабря</string>
+    <string name="day_month">%1$d %2$s</string>
 </resources>

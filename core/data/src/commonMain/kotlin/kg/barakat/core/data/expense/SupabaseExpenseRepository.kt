@@ -2,16 +2,14 @@ package kg.barakat.core.data.expense
 
 import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.postgrest.from
+import kg.barakat.core.common.time.businessToday
 import kg.barakat.core.data.membership.MembershipRepository
 import kg.barakat.core.data.remote.toDecimal
 import kg.barakat.core.model.ExpenseCategory
 import kg.barakat.core.model.NewExpense
-import kotlinx.datetime.TimeZone
-import kotlinx.datetime.toLocalDateTime
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import org.koin.core.annotation.Single
-import kotlin.time.Clock
 
 @Single(binds = [ExpenseRepository::class])
 internal class SupabaseExpenseRepository(
@@ -20,7 +18,7 @@ internal class SupabaseExpenseRepository(
 ) : ExpenseRepository {
 
     override suspend fun createMonthly(expense: NewExpense): Result<Unit> = runCatching {
-        val today = Clock.System.now().toLocalDateTime(BusinessTimeZone).date
+        val today = businessToday()
         val insert = ExpenseInsertDto(
             businessId = memberships.requireBusinessId(),
             title = expense.title.trim(),
@@ -32,8 +30,6 @@ internal class SupabaseExpenseRepository(
         Unit
     }
 }
-
-private val BusinessTimeZone = TimeZone.of("Asia/Bishkek")
 
 @Serializable
 private data class ExpenseInsertDto(
