@@ -25,4 +25,17 @@
     <string name="sale_done_stock">Ombor: edi %1$s → boʻldi %2$s</string>
     <string name="sale_done_more">Yana savdo</string>
     <string name="sale_done_home">Bosh ekranga</string>
+    <string name="receipt_title">Kirim</string>
+    <string name="receipt_subtitle">Tovar yoki xomashyo keldi</string>
+    <string name="receipt_choose">Nima keldi?</string>
+    <string name="receipt_now">hozir %1$s</string>
+    <string name="receipt_quantity">Qancha keldi · %1$s (%2$s)</string>
+    <string name="receipt_price">1 %1$s narxi</string>
+    <string name="receipt_price_diff">oldingisiga nisbatan %1$s</string>
+    <string name="receipt_paid">Toʻlandi</string>
+    <string name="receipt_debt">Qarzga</string>
+    <string name="receipt_will_be">Omborda %1$s boʻladi</string>
+    <string name="receipt_total">Summa</string>
+    <string name="receipt_save">Kirimni yozish</string>
+    <string name="receipt_empty">Omborda pozitsiya yoʻq. Avval tovar yoki xomashyo qoʻshing.</string>
 </resources>

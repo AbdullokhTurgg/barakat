@@ -25,4 +25,17 @@
     <string name="sale_done_stock">Омбор: эди %1$s → бўлди %2$s</string>
     <string name="sale_done_more">Яна савдо</string>
     <string name="sale_done_home">Бош экранга</string>
+    <string name="receipt_title">Кирим</string>
+    <string name="receipt_subtitle">Товар ёки хомашё келди</string>
+    <string name="receipt_choose">Нима келди?</string>
+    <string name="receipt_now">ҳозир %1$s</string>
+    <string name="receipt_quantity">Қанча келди · %1$s (%2$s)</string>
+    <string name="receipt_price">1 %1$s нархи</string>
+    <string name="receipt_price_diff">олдингисига нисбатан %1$s</string>
+    <string name="receipt_paid">Тўланди</string>
+    <string name="receipt_debt">Қарзга</string>
+    <string name="receipt_will_be">Омборда %1$s бўлади</string>
+    <string name="receipt_total">Сумма</string>
+    <string name="receipt_save">Киримни ёзиш</string>
+    <string name="receipt_empty">Омборда позиция йўқ. Аввал товар ёки хомашё қўшинг.</string>
 </resources>

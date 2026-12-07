@@ -13,6 +13,7 @@ import kg.barakat.core.data.remote.toDecimal
 import kg.barakat.core.data.remote.toMoney
 import kg.barakat.core.data.remote.toQty
 import kg.barakat.core.model.BaseUnit
+import kg.barakat.core.model.NewReceipt
 import kg.barakat.core.model.NewSale
 import kg.barakat.core.model.OperationError
 import kg.barakat.core.model.OperationException
@@ -95,6 +96,23 @@ internal class SupabaseOperationRepository(
             total = sale.totalAmount.toMoney(),
             stockAfter = stockOf(line.itemId),
         )
+    }
+
+    override suspend fun createReceipt(receipt: NewReceipt): Result<String> = operationCall {
+        val operation = buildJsonObject {
+            put("business_id", memberships.requireBusinessId())
+            put("type", "receipt")
+            put("supplier_paid", receipt.supplierPaid)
+            putJsonArray("lines") {
+                addJsonObject {
+                    put("item_id", receipt.itemId)
+                    put("qty", receipt.baseQty.toDecimal())
+                    receipt.unitPrice?.let { put("unit_price", it.toDecimal()) }
+                }
+            }
+        }
+        client.postgrest.rpc("create_operation", buildJsonObject { put("p", operation) })
+            .decodeAs<String>()
     }
 
     private suspend fun stockOf(itemId: String): Qty = client.postgrest

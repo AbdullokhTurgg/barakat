@@ -25,4 +25,17 @@
     <string name="sale_done_stock">Склад: было %1$s → стало %2$s</string>
     <string name="sale_done_more">Ещё продажа</string>
     <string name="sale_done_home">На главный экран</string>
+    <string name="receipt_title">Приход</string>
+    <string name="receipt_subtitle">Привезли товар или сырьё</string>
+    <string name="receipt_choose">Что привезли?</string>
+    <string name="receipt_now">сейчас %1$s</string>
+    <string name="receipt_quantity">Сколько привезли · %1$s по %2$s</string>
+    <string name="receipt_price">Цена за 1 %1$s</string>
+    <string name="receipt_price_diff">%1$s к прошлой</string>
+    <string name="receipt_paid">Оплачено</string>
+    <string name="receipt_debt">В долг</string>
+    <string name="receipt_will_be">Будет на складе %1$s</string>
+    <string name="receipt_total">Сумма</string>
+    <string name="receipt_save">Записать приход</string>
+    <string name="receipt_empty">На складе нет позиций. Сначала добавьте товар или сырьё.</string>
 </resources>
