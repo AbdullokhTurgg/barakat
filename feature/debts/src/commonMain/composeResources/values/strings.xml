@@ -1,0 +1,11 @@
+<resources>
+    <string name="new_client_title">Новый клиент</string>
+    <string name="new_client_subtitle">Для продажи в долг</string>
+    <string name="new_client_name">Имя</string>
+    <string name="new_client_phone">Телефон</string>
+    <string name="new_client_note">Заметка (необязательно)</string>
+    <string name="new_client_contacts">Выбрать из контактов</string>
+    <string name="new_client_hint">Телефон нужен, чтобы позвонить и напомнить о долге.</string>
+    <string name="new_client_save">Сохранить клиента</string>
+    <string name="new_client_error">Не получилось сохранить. Проверьте интернет и попробуйте ещё раз</string>
+</resources>

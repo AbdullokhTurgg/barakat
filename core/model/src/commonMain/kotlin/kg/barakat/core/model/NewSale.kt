@@ -4,6 +4,7 @@ data class NewSale(
     val itemId: String,
     val baseQty: Qty,
     val priceType: PriceType,
+    val payment: SalePayment = SalePayment.Paid,
 )
 
 sealed interface OperationError {

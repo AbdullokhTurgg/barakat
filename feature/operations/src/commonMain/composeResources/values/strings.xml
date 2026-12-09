@@ -62,4 +62,20 @@
     <string name="production_short">%1$s: на складе %2$s, нужно %3$s. Проверьте приход</string>
     <string name="production_save">Записать выпуск</string>
     <string name="production_empty">Нет продукции. Сначала добавьте её на складе.</string>
+    <string name="sale_payment">Оплата</string>
+    <string name="sale_pay_paid">Сразу</string>
+    <string name="sale_pay_credit">В долг</string>
+    <string name="sale_pay_partial">Частично</string>
+    <string name="sale_client">Клиент</string>
+    <string name="sale_client_choose">Выберите клиента</string>
+    <string name="sale_due">Вернуть до</string>
+    <string name="sale_paid_now">Заплатил сейчас</string>
+    <string name="sale_total_debt">Итого в долг</string>
+    <string name="sale_debt_pill">в долг</string>
+    <string name="sale_clients_search">Найти клиента</string>
+    <string name="sale_clients_empty">Клиентов пока нет. Добавьте первого.</string>
+    <string name="sale_client_new">Новый клиент</string>
+    <string name="sale_due_ok">Готово</string>
+    <string name="sale_due_cancel">Отмена</string>
+    <string name="sale_done_credit">В долг · %1$s</string>
 </resources>

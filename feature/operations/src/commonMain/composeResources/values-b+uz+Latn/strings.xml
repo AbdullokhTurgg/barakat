@@ -58,4 +58,20 @@
     <string name="production_short">%1$s: omborda %2$s, kerak %3$s. Kirimni tekshiring</string>
     <string name="production_save">Ishlab chiqarishni yozish</string>
     <string name="production_empty">Mahsulot yo‘q. Avval uni omborga qo‘shing.</string>
+    <string name="sale_payment">Toʻlov</string>
+    <string name="sale_pay_paid">Darhol</string>
+    <string name="sale_pay_credit">Nasiyaga</string>
+    <string name="sale_pay_partial">Qisman</string>
+    <string name="sale_client">Mijoz</string>
+    <string name="sale_client_choose">Mijozni tanlang</string>
+    <string name="sale_due">Qaytarish muddati</string>
+    <string name="sale_paid_now">Hozir toʻladi</string>
+    <string name="sale_total_debt">Jami qarz</string>
+    <string name="sale_debt_pill">nasiya</string>
+    <string name="sale_clients_search">Mijozni topish</string>
+    <string name="sale_clients_empty">Hozircha mijoz yoʻq. Birinchisini qoʻshing.</string>
+    <string name="sale_client_new">Yangi mijoz</string>
+    <string name="sale_due_ok">Tayyor</string>
+    <string name="sale_due_cancel">Bekor qilish</string>
+    <string name="sale_done_credit">Nasiyaga · %1$s</string>
 </resources>

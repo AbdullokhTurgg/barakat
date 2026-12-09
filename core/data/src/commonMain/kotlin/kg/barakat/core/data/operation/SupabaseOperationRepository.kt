@@ -13,6 +13,7 @@ import kg.barakat.core.data.remote.toDecimal
 import kg.barakat.core.data.remote.toMoney
 import kg.barakat.core.data.remote.toQty
 import kg.barakat.core.model.BaseUnit
+import kg.barakat.core.model.Money
 import kg.barakat.core.model.NewProduction
 import kg.barakat.core.model.NewReceipt
 import kg.barakat.core.model.NewSale
@@ -23,6 +24,7 @@ import kg.barakat.core.model.ProductionItem
 import kg.barakat.core.model.Qty
 import kg.barakat.core.model.RecipeLine
 import kg.barakat.core.model.SaleItem
+import kg.barakat.core.model.SalePayment
 import kg.barakat.core.model.SaleSummary
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonElement
@@ -74,7 +76,19 @@ internal class SupabaseOperationRepository(
         val operation = buildJsonObject {
             put("business_id", memberships.requireBusinessId())
             put("type", "sale")
-            put("payment_mode", "paid")
+            when (val payment = sale.payment) {
+                SalePayment.Paid -> put("payment_mode", "paid")
+                is SalePayment.Credit -> {
+                    put("client_id", payment.clientId)
+                    payment.dueDate?.let { put("due_date", it.toString()) }
+                    if (payment.paidNow > Money.Zero) {
+                        put("payment_mode", "partial")
+                        put("paid_amount", payment.paidNow.toDecimal())
+                    } else {
+                        put("payment_mode", "credit")
+                    }
+                }
+            }
             putJsonArray("lines") {
                 addJsonObject {
                     put("item_id", sale.itemId)
@@ -97,6 +111,8 @@ internal class SupabaseOperationRepository(
             baseUnit = BaseUnit.entries.first { it.dbValue == line.items.baseUnit },
             qty = line.qty.toQty(),
             total = sale.totalAmount.toMoney(),
+            paid = sale.paidAmount.toMoney(),
+            clientName = sale.clients?.name,
             stockAfter = stockOf(line.itemId),
         )
     }

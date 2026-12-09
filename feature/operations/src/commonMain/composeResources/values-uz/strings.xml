@@ -58,4 +58,20 @@
     <string name="production_short">%1$s: омборда %2$s, керак %3$s. Киримни текширинг</string>
     <string name="production_save">Ишлаб чиқаришни ёзиш</string>
     <string name="production_empty">Маҳсулот йўқ. Аввал уни омборга қўшинг.</string>
+    <string name="sale_payment">Тўлов</string>
+    <string name="sale_pay_paid">Дарҳол</string>
+    <string name="sale_pay_credit">Насияга</string>
+    <string name="sale_pay_partial">Қисман</string>
+    <string name="sale_client">Мижоз</string>
+    <string name="sale_client_choose">Мижозни танланг</string>
+    <string name="sale_due">Қайтариш муддати</string>
+    <string name="sale_paid_now">Ҳозир тўлади</string>
+    <string name="sale_total_debt">Жами қарз</string>
+    <string name="sale_debt_pill">насия</string>
+    <string name="sale_clients_search">Мижозни топиш</string>
+    <string name="sale_clients_empty">Ҳозирча мижоз йўқ. Биринчисини қўшинг.</string>
+    <string name="sale_client_new">Янги мижоз</string>
+    <string name="sale_due_ok">Тайёр</string>
+    <string name="sale_due_cancel">Бекор қилиш</string>
+    <string name="sale_done_credit">Насияга · %1$s</string>
 </resources>

@@ -14,8 +14,14 @@ internal data class StockRowDto(
 internal data class SaleSummaryDto(
     @Serializable(DecimalString::class)
     @SerialName("total_amount") val totalAmount: String,
+    @Serializable(DecimalString::class)
+    @SerialName("paid_amount") val paidAmount: String,
     @SerialName("operation_lines") val lines: List<Line>,
+    val clients: ClientName? = null,
 ) {
+    @Serializable
+    data class ClientName(val name: String)
+
     @Serializable
     data class Line(
         @SerialName("item_id") val itemId: String,
@@ -27,7 +33,8 @@ internal data class SaleSummaryDto(
     data class Item(val name: String, @SerialName("base_unit") val baseUnit: String)
 
     companion object {
-        const val COLUMNS = "total_amount, operation_lines(item_id, qty, items(name, base_unit))"
+        const val COLUMNS = "total_amount, paid_amount, clients(name), " +
+            "operation_lines(item_id, qty, items(name, base_unit))"
     }
 }
 

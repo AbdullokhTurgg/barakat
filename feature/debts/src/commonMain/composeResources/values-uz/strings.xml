@@ -1,0 +1,11 @@
+<resources>
+    <string name="new_client_title">Янги мижоз</string>
+    <string name="new_client_subtitle">Насия савдо учун</string>
+    <string name="new_client_name">Исми</string>
+    <string name="new_client_phone">Телефон</string>
+    <string name="new_client_note">Изоҳ (ихтиёрий)</string>
+    <string name="new_client_contacts">Контактлардан танлаш</string>
+    <string name="new_client_hint">Телефон қарзни эслатиш учун қўнғироқ қилишга керак.</string>
+    <string name="new_client_save">Мижозни сақлаш</string>
+    <string name="new_client_error">Сақлаб бўлмади. Интернетни текшириб, қайта уриниб кўринг</string>
+</resources>

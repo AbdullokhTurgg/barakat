@@ -24,6 +24,8 @@ import kg.barakat.core.designsystem.BarakatRadius
 import kg.barakat.core.designsystem.component.BarakatButton
 import kg.barakat.core.designsystem.component.ChevronRight
 import kg.barakat.core.designsystem.component.FieldCard
+import kg.barakat.core.designsystem.component.Pill
+import kg.barakat.core.designsystem.component.PillTone
 import kg.barakat.core.designsystem.component.QuantityInput
 import kg.barakat.core.designsystem.component.SegmentedControl
 import kg.barakat.core.designsystem.component.TopBar
@@ -34,6 +36,7 @@ import kg.barakat.core.navigation.OperationsRoute
 import kg.barakat.feature.operations.resources.Res
 import kg.barakat.feature.operations.resources.operation_error
 import kg.barakat.feature.operations.resources.sale_choose
+import kg.barakat.feature.operations.resources.sale_debt_pill
 import kg.barakat.feature.operations.resources.sale_empty
 import kg.barakat.feature.operations.resources.sale_in_stock
 import kg.barakat.feature.operations.resources.sale_item
@@ -43,6 +46,7 @@ import kg.barakat.feature.operations.resources.sale_retail
 import kg.barakat.feature.operations.resources.sale_save
 import kg.barakat.feature.operations.resources.sale_title
 import kg.barakat.feature.operations.resources.sale_total
+import kg.barakat.feature.operations.resources.sale_total_debt
 import kg.barakat.feature.operations.resources.sale_wholesale
 import kotlinx.collections.immutable.persistentListOf
 import org.jetbrains.compose.resources.stringResource
@@ -92,6 +96,7 @@ internal fun SaleScreen(state: SaleUiState, onAction: (SaleAction) -> Unit) {
         }
         if (state.selected != null) SaleFooter(state, onAction)
     }
+    if (state.isClientSheetOpen) ClientSheet(state, onAction)
     val item = state.selected
     val stock = state.notEnoughStock
     if (item != null && stock != null) {
@@ -132,6 +137,7 @@ private fun SaleForm(state: SaleUiState, item: SaleItem, onAction: (SaleAction) 
         )
     }
     QuantityCard(state, item, onAction)
+    PaymentSection(state, onAction)
 }
 
 @Composable
@@ -169,12 +175,21 @@ private fun SaleFooter(state: SaleUiState, onAction: (SaleAction) -> Unit) {
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.fillMaxWidth(),
         ) {
-            Hint(stringResource(Res.string.sale_total))
-            Text(
-                text = moneyLabel(state.total),
-                style = Barakat.type.amount,
-                color = BarakatColors.Ink,
-            )
+            Column {
+                Hint(
+                    stringResource(
+                        if (state.isCredit) Res.string.sale_total_debt else Res.string.sale_total,
+                    ),
+                )
+                Text(
+                    text = moneyLabel(if (state.isCredit) state.debt else state.total),
+                    style = Barakat.type.amount,
+                    color = BarakatColors.Ink,
+                )
+            }
+            if (state.isCredit) {
+                Pill(text = stringResource(Res.string.sale_debt_pill), tone = PillTone.Gold)
+            }
         }
         if (state.hasError) {
             Text(

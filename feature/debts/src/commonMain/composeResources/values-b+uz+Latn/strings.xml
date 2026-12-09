@@ -1,0 +1,11 @@
+<resources>
+    <string name="new_client_title">Yangi mijoz</string>
+    <string name="new_client_subtitle">Nasiya savdo uchun</string>
+    <string name="new_client_name">Ismi</string>
+    <string name="new_client_phone">Telefon</string>
+    <string name="new_client_note">Izoh (ixtiyoriy)</string>
+    <string name="new_client_contacts">Kontaktlardan tanlash</string>
+    <string name="new_client_hint">Telefon qarzni eslatish uchun qoʻngʻiroq qilishga kerak.</string>
+    <string name="new_client_save">Mijozni saqlash</string>
+    <string name="new_client_error">Saqlab boʻlmadi. Internetni tekshirib, qayta urinib koʻring</string>
+</resources>

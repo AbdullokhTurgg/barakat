@@ -31,8 +31,10 @@ import kg.barakat.core.designsystem.component.cardShadow
 import kg.barakat.core.designsystem.format.qtyText
 import kg.barakat.core.designsystem.resources.ic_check
 import kg.barakat.core.model.SaleSummary
+import kg.barakat.core.model.Money
 import kg.barakat.core.navigation.OperationsRoute
 import kg.barakat.feature.operations.resources.Res
+import kg.barakat.feature.operations.resources.sale_done_credit
 import kg.barakat.feature.operations.resources.sale_done_home
 import kg.barakat.feature.operations.resources.sale_done_more
 import kg.barakat.feature.operations.resources.sale_done_paid
@@ -122,11 +124,22 @@ private fun SaleDetails(summary: SaleSummary) {
             .background(BarakatColors.Card, shape)
             .padding(Barakat.spacing.s4),
     ) {
-        Text(
-            text = "${stringResource(Res.string.sale_done_paid)} ${summary.total.formatSigned()}",
-            style = Barakat.type.body,
-            color = BarakatColors.Emerald500,
-        )
+        if (summary.paid > Money.Zero) {
+            Text(
+                text = stringResource(Res.string.sale_done_paid) + " " +
+                    summary.paid.formatSigned(),
+                style = Barakat.type.body,
+                color = BarakatColors.Emerald500,
+            )
+        }
+        if (summary.debt > Money.Zero) {
+            Text(
+                text = stringResource(Res.string.sale_done_credit, summary.clientName.orEmpty()) +
+                    " " + moneyLabel(summary.debt),
+                style = Barakat.type.body,
+                color = BarakatColors.Gold900,
+            )
+        }
         Text(
             text = stringResource(
                 Res.string.sale_done_stock,
