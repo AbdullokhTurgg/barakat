@@ -24,12 +24,11 @@ import kg.barakat.feature.stock.resources.Res
 import kg.barakat.feature.stock.resources.item_new_title
 import kg.barakat.feature.stock.resources.item_save_error
 import kg.barakat.feature.stock.resources.kind_goods
+import kg.barakat.feature.stock.resources.kind_product
 import kg.barakat.feature.stock.resources.kind_raw
-import kotlinx.collections.immutable.persistentListOf
+import kotlinx.collections.immutable.toImmutableList
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
-
-private val Kinds = listOf(ItemKind.Goods, ItemKind.Raw)
 
 @Composable
 internal fun ItemEditRoute(viewModel: ItemEditViewModel = koinViewModel()) {
@@ -58,21 +57,22 @@ internal fun ItemEditScreen(state: ItemEditUiState, onAction: (ItemEditAction) -
                 .padding(horizontal = Barakat.spacing.s4, vertical = Barakat.spacing.s2),
         ) {
             SegmentedControl(
-                options = persistentListOf(
-                    stringResource(Res.string.kind_goods),
-                    stringResource(Res.string.kind_raw),
-                ),
-                selectedIndex = Kinds.indexOf(state.kind),
-                onSelect = { onAction(ItemEditAction.KindChanged(Kinds[it])) },
+                options = state.kinds.map { kindTitle(it) }.toImmutableList(),
+                selectedIndex = state.kinds.indexOf(state.kind),
+                onSelect = { onAction(ItemEditAction.KindChanged(state.kinds[it])) },
             )
-            ItemDraftForm(
-                draft = state.draft,
-                asksSalePrice = state.asksSalePrice,
-                canSave = state.canSave,
-                onChange = { onAction(ItemEditAction.DraftChanged(it)) },
-                onSave = { onAction(ItemEditAction.Save) },
-                onCancel = { onAction(ItemEditAction.Back) },
-            )
+            if (state.isProduct) {
+                ProductForm(state = state, onAction = onAction)
+            } else {
+                ItemDraftForm(
+                    draft = state.draft,
+                    asksSalePrice = state.asksSalePrice,
+                    canSave = state.canSave,
+                    onChange = { onAction(ItemEditAction.DraftChanged(it)) },
+                    onSave = { onAction(ItemEditAction.Save) },
+                    onCancel = { onAction(ItemEditAction.Back) },
+                )
+            }
             if (state.hasError) {
                 Text(
                     text = stringResource(Res.string.item_save_error),
@@ -83,3 +83,12 @@ internal fun ItemEditScreen(state: ItemEditUiState, onAction: (ItemEditAction) -
         }
     }
 }
+
+@Composable
+private fun kindTitle(kind: ItemKind): String = stringResource(
+    when (kind) {
+        ItemKind.Raw -> Res.string.kind_raw
+        ItemKind.Product -> Res.string.kind_product
+        else -> Res.string.kind_goods
+    },
+)

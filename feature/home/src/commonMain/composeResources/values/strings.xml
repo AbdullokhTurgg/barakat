@@ -10,4 +10,5 @@
     <string name="currency">сом</string>
     <string name="home_settings">Настройки</string>
     <string name="home_load_error">Не удалось загрузить данные. Проверьте интернет.</string>
+    <string name="home_production">Выпуск</string>
 </resources>

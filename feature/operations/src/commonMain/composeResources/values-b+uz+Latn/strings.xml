@@ -38,4 +38,24 @@
     <string name="receipt_total">Summa</string>
     <string name="receipt_save">Kirimni yozish</string>
     <string name="receipt_empty">Omborda pozitsiya yoʻq. Avval tovar yoki xomashyo qoʻshing.</string>
+    <string name="production_title">Ishlab chiqarish</string>
+    <string name="production_subtitle">%1$s · bugun</string>
+    <string name="production_choose">Nima ishlab chiqardingiz?</string>
+    <string name="production_what">Nima ishlab chiqarildi</string>
+    <string name="production_now">hozir %1$s</string>
+    <string name="production_quantity_pcs">Necha dona</string>
+    <string name="production_quantity">Qancha, %1$s</string>
+    <string name="production_recipe">Ombordan retsept bo‘yicha yechiladi</string>
+    <string name="production_left">%1$s qoladi</string>
+    <plurals name="production_left_days">
+        <item quantity="one">%1$s qoladi · %2$d kunga</item>
+        <item quantity="other">%1$s qoladi · %2$d kunga</item>
+    </plurals>
+    <plurals name="production_low">
+        <item quantity="one">%1$s: ishlab chiqarishdan keyin %2$d kunga yetadi</item>
+        <item quantity="other">%1$s: ishlab chiqarishdan keyin %2$d kunga yetadi</item>
+    </plurals>
+    <string name="production_short">%1$s: omborda %2$s, kerak %3$s. Kirimni tekshiring</string>
+    <string name="production_save">Ishlab chiqarishni yozish</string>
+    <string name="production_empty">Mahsulot yo‘q. Avval uni omborga qo‘shing.</string>
 </resources>

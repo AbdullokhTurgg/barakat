@@ -14,8 +14,11 @@ import kg.barakat.feature.operations.resources.unit_pcs
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
-internal fun saleUnitLabel(item: SaleItem): String = stringResource(
-    when (item.baseUnit) {
+internal fun saleUnitLabel(item: SaleItem): String = unitLabel(item.baseUnit)
+
+@Composable
+internal fun unitLabel(baseUnit: BaseUnit): String = stringResource(
+    when (baseUnit) {
         BaseUnit.Piece -> Res.string.unit_pcs
         BaseUnit.Gram -> Res.string.unit_kg
         BaseUnit.Milliliter -> Res.string.unit_l

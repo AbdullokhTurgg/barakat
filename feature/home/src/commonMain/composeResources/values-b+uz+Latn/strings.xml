@@ -10,4 +10,5 @@
     <string name="currency">som</string>
     <string name="home_settings">Sozlamalar</string>
     <string name="home_load_error">Maʼlumotlarni yuklab boʻlmadi. Internetni tekshiring.</string>
+    <string name="home_production">Ishlab chiqarish</string>
 </resources>

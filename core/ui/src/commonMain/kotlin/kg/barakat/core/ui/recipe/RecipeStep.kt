@@ -1,11 +1,11 @@
-package kg.barakat.feature.onboarding.recipe
+package kg.barakat.core.ui.recipe
 
 import kg.barakat.core.model.BaseUnit
 import kg.barakat.core.model.Qty
 
-internal fun Qty.stepUp(unit: BaseUnit): Qty = this + step(unit, this)
+fun Qty.stepUp(unit: BaseUnit): Qty = this + step(unit, this)
 
-internal fun Qty.stepDown(unit: BaseUnit): Qty {
+fun Qty.stepDown(unit: BaseUnit): Qty {
     val next = this - step(unit, this - Qty(1))
     return if (next.isPositive) next else Qty.Zero
 }

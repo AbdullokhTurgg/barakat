@@ -38,4 +38,24 @@
     <string name="receipt_total">Сумма</string>
     <string name="receipt_save">Киримни ёзиш</string>
     <string name="receipt_empty">Омборда позиция йўқ. Аввал товар ёки хомашё қўшинг.</string>
+    <string name="production_title">Ишлаб чиқариш</string>
+    <string name="production_subtitle">%1$s · бугун</string>
+    <string name="production_choose">Нима ишлаб чиқардингиз?</string>
+    <string name="production_what">Нима ишлаб чиқарилди</string>
+    <string name="production_now">ҳозир %1$s</string>
+    <string name="production_quantity_pcs">Неча дона</string>
+    <string name="production_quantity">Қанча, %1$s</string>
+    <string name="production_recipe">Омбордан рецепт бўйича ечилади</string>
+    <string name="production_left">%1$s қолади</string>
+    <plurals name="production_left_days">
+        <item quantity="one">%1$s қолади · %2$d кунга</item>
+        <item quantity="other">%1$s қолади · %2$d кунга</item>
+    </plurals>
+    <plurals name="production_low">
+        <item quantity="one">%1$s: ишлаб чиқаришдан кейин %2$d кунга етади</item>
+        <item quantity="other">%1$s: ишлаб чиқаришдан кейин %2$d кунга етади</item>
+    </plurals>
+    <string name="production_short">%1$s: омборда %2$s, керак %3$s. Киримни текширинг</string>
+    <string name="production_save">Ишлаб чиқаришни ёзиш</string>
+    <string name="production_empty">Маҳсулот йўқ. Аввал уни омборга қўшинг.</string>
 </resources>

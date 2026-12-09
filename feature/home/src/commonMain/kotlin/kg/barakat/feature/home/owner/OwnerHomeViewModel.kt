@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kg.barakat.core.common.time.businessToday
 import kg.barakat.core.data.membership.MembershipRepository
+import kg.barakat.core.model.BusinessType
 import kg.barakat.core.data.report.ReportRepository
 import kg.barakat.core.model.Money
 import kg.barakat.core.navigation.HomeRoute
@@ -36,6 +37,7 @@ internal class OwnerHomeViewModel(
             OwnerHomeAction.Refresh -> refresh()
             OwnerHomeAction.ProfitDetails -> navigator.navigate(HomeRoute.ProfitBreakdown)
             OwnerHomeAction.NewSale -> navigator.navigate(OperationsRoute.Sale())
+            OwnerHomeAction.Production -> navigator.navigate(OperationsRoute.Production())
             OwnerHomeAction.Settings -> navigator.navigate(SettingsRoute.Settings)
         }
     }
@@ -52,6 +54,7 @@ internal class OwnerHomeViewModel(
                 it.copy(
                     businessName = membership?.businessName.orEmpty(),
                     ownerName = membership?.displayName.orEmpty(),
+                    canProduce = membership?.businessType == BusinessType.Production,
                     today = today,
                     summary = summary ?: it.summary,
                     changeVsYesterdayPercent = percentChange(

@@ -38,4 +38,28 @@
     <string name="receipt_total">Сумма</string>
     <string name="receipt_save">Записать приход</string>
     <string name="receipt_empty">На складе нет позиций. Сначала добавьте товар или сырьё.</string>
+    <string name="production_title">Выпуск</string>
+    <string name="production_subtitle">%1$s · сегодня</string>
+    <string name="production_choose">Что выпустили?</string>
+    <string name="production_what">Что выпустили</string>
+    <string name="production_now">сейчас %1$s</string>
+    <string name="production_quantity_pcs">Сколько штук</string>
+    <string name="production_quantity">Сколько %1$s</string>
+    <string name="production_recipe">Со склада спишется по рецепту</string>
+    <string name="production_left">Останется %1$s</string>
+    <plurals name="production_left_days">
+        <item quantity="one">Останется %1$s · на %2$d день</item>
+        <item quantity="few">Останется %1$s · на %2$d дня</item>
+        <item quantity="many">Останется %1$s · на %2$d дней</item>
+        <item quantity="other">Останется %1$s · на %2$d дня</item>
+    </plurals>
+    <plurals name="production_low">
+        <item quantity="one">%1$s: после выпуска хватит на %2$d день</item>
+        <item quantity="few">%1$s: после выпуска хватит на %2$d дня</item>
+        <item quantity="many">%1$s: после выпуска хватит на %2$d дней</item>
+        <item quantity="other">%1$s: после выпуска хватит на %2$d дня</item>
+    </plurals>
+    <string name="production_short">%1$s: на складе %2$s, нужно %3$s. Проверьте приход</string>
+    <string name="production_save">Записать выпуск</string>
+    <string name="production_empty">Нет продукции. Сначала добавьте её на складе.</string>
 </resources>

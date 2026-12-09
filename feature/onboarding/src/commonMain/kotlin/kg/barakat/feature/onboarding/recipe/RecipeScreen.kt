@@ -1,15 +1,12 @@
 package kg.barakat.feature.onboarding.recipe
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
@@ -19,10 +16,7 @@ import kg.barakat.core.designsystem.Barakat
 import kg.barakat.core.designsystem.BarakatColors
 import kg.barakat.core.designsystem.BarakatRadius
 import kg.barakat.core.designsystem.BarakatTheme
-import kg.barakat.core.designsystem.component.CardList
 import kg.barakat.core.designsystem.component.TextFieldCard
-import kg.barakat.core.designsystem.component.cardShadow
-import kg.barakat.core.model.Money
 import kg.barakat.feature.onboarding.component.HintText
 import kg.barakat.feature.onboarding.component.OnboardingStepScaffold
 import kg.barakat.feature.onboarding.resources.Res
@@ -31,7 +25,8 @@ import kg.barakat.feature.onboarding.resources.currency_amount
 import kg.barakat.feature.onboarding.resources.onboarding_skip
 import kg.barakat.feature.onboarding.resources.recipe_cost
 import kg.barakat.feature.onboarding.resources.service_info
-import kotlinx.collections.immutable.toImmutableList
+import kg.barakat.core.ui.recipe.RecipeIngredients
+import kg.barakat.core.ui.recipe.UnitCostCard
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
@@ -75,36 +70,30 @@ internal fun RecipeScreen(state: RecipeUiState, onAction: (RecipeAction) -> Unit
         when {
             state.isLoading -> Unit
             state.rows.isEmpty() -> HintText(stringResource(texts.empty))
-            else -> RecipeIngredients(state, texts, onAction)
+            else -> RecipeIngredientsSection(state, texts, onAction)
         }
     }
 }
 
 @Composable
-private fun RecipeIngredients(
+private fun RecipeIngredientsSection(
     state: RecipeUiState,
     texts: RecipeTexts,
     onAction: (RecipeAction) -> Unit,
 ) {
     HintText(stringResource(texts.hint))
-    state.rows.firstOrNull { it.component.id == state.activeId }?.let { active ->
-        ActiveRecipeRow(
-            row = active,
-            onIncrement = { onAction(RecipeAction.Increment(active.component.id)) },
-            onDecrement = { onAction(RecipeAction.Decrement(active.component.id)) },
-        )
-    }
-    val others = state.rows.filter { it.component.id != state.activeId }.toImmutableList()
-    if (others.isNotEmpty()) {
-        CardList(items = others) { row ->
-            RecipeRowItem(
-                row = row,
-                onClick = { onAction(RecipeAction.Activate(row.component.id)) },
-            )
-        }
-    }
+    RecipeIngredients(
+        rows = state.rows,
+        activeId = state.activeId,
+        onActivate = { onAction(RecipeAction.Activate(it)) },
+        onIncrement = { onAction(RecipeAction.Increment(it)) },
+        onDecrement = { onAction(RecipeAction.Decrement(it)) },
+    )
     when (state.mode) {
-        RecipeMode.Product -> UnitCostCard(state.unitCost)
+        RecipeMode.Product -> UnitCostCard(
+            label = stringResource(Res.string.recipe_cost),
+            amount = stringResource(Res.string.currency_amount, state.unitCost.formatSomFraction()),
+        )
         RecipeMode.Service -> InfoCard(stringResource(Res.string.service_info))
     }
 }
@@ -120,31 +109,6 @@ private fun InfoCard(text: String) {
             .background(BarakatColors.Emerald100, RoundedCornerShape(BarakatRadius.md))
             .padding(Barakat.spacing.s4),
     )
-}
-
-@Composable
-private fun UnitCostCard(cost: Money) {
-    val shape = RoundedCornerShape(BarakatRadius.md)
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween,
-        modifier = Modifier
-            .fillMaxWidth()
-            .cardShadow(shape)
-            .background(BarakatColors.Card, shape)
-            .padding(Barakat.spacing.s4),
-    ) {
-        Text(
-            text = stringResource(Res.string.recipe_cost),
-            style = Barakat.type.label,
-            color = BarakatColors.InkMuted,
-        )
-        Text(
-            text = stringResource(Res.string.currency_amount, cost.formatSomFraction()),
-            style = Barakat.type.amount,
-            color = BarakatColors.Ink,
-        )
-    }
 }
 
 @Preview

@@ -20,4 +20,14 @@
     <string name="kind_goods">Tovar</string>
     <string name="kind_raw">Xomashyo</string>
     <string name="item_save_error">Saqlab boʻlmadi. Internetni tekshiring va qayta urinib koʻring</string>
+    <string name="kind_product">Mahsulot</string>
+    <string name="product_name">Nomi</string>
+    <string name="product_placeholder">Non</string>
+    <string name="product_price">1 dona chakana narxi</string>
+    <string name="product_hint">1 donaga qancha xomashyo ketadi? Shunda u ombordan oʻzi hisobdan chiqariladi.</string>
+    <string name="product_empty">Omborda xomashyo yoʻq. Avval xomashyo qoʻshing.</string>
+    <string name="product_cost">1 dona tannarxi</string>
+    <string name="product_cost_value">%1$s som</string>
+    <string name="product_cancel">Bekor qilish</string>
+    <string name="product_save">Saqlash</string>
 </resources>

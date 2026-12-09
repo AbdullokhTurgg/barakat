@@ -13,12 +13,15 @@ import kg.barakat.core.data.remote.toDecimal
 import kg.barakat.core.data.remote.toMoney
 import kg.barakat.core.data.remote.toQty
 import kg.barakat.core.model.BaseUnit
+import kg.barakat.core.model.NewProduction
 import kg.barakat.core.model.NewReceipt
 import kg.barakat.core.model.NewSale
 import kg.barakat.core.model.OperationError
 import kg.barakat.core.model.OperationException
 import kg.barakat.core.model.PriceType
+import kg.barakat.core.model.ProductionItem
 import kg.barakat.core.model.Qty
+import kg.barakat.core.model.RecipeLine
 import kg.barakat.core.model.SaleItem
 import kg.barakat.core.model.SaleSummary
 import kotlinx.serialization.json.Json
@@ -114,6 +117,45 @@ internal class SupabaseOperationRepository(
         client.postgrest.rpc("create_operation", buildJsonObject { put("p", operation) })
             .decodeAs<String>()
     }
+
+    override suspend fun productionItems(): Result<List<ProductionItem>> = runCatching {
+        client.from("items")
+            .select(Columns.raw(ProductionItemDto.COLUMNS)) {
+                filter {
+                    eq("business_id", memberships.requireBusinessId())
+                    eq("is_archived", false)
+                    eq("kind", "product")
+                }
+                order("name", Order.ASCENDING)
+            }
+            .decodeList<ProductionItemDto>()
+            .map { dto ->
+                ProductionItem(
+                    id = dto.id,
+                    name = dto.name,
+                    baseUnit = BaseUnit.entries.first { it.dbValue == dto.baseUnit },
+                    saleUnitSize = dto.saleUnitSize.toQty(),
+                    recipeYield = dto.recipeYield.toQty(),
+                    recipe = dto.recipe.map { RecipeLine(it.componentId, it.qty.toQty()) },
+                )
+            }
+    }
+
+    override suspend fun createProduction(production: NewProduction): Result<String> =
+        operationCall {
+            val operation = buildJsonObject {
+                put("business_id", memberships.requireBusinessId())
+                put("type", "production")
+                putJsonArray("lines") {
+                    addJsonObject {
+                        put("item_id", production.itemId)
+                        put("qty", production.baseQty.toDecimal())
+                    }
+                }
+            }
+            client.postgrest.rpc("create_operation", buildJsonObject { put("p", operation) })
+                .decodeAs<String>()
+        }
 
     private suspend fun stockOf(itemId: String): Qty = client.postgrest
         .rpc("get_stock", buildJsonObject { put("p_business", memberships.requireBusinessId()) })

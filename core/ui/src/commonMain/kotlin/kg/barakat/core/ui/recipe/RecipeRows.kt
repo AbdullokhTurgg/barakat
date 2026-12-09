@@ -1,4 +1,4 @@
-package kg.barakat.feature.onboarding.recipe
+package kg.barakat.core.ui.recipe
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -21,14 +21,14 @@ import kg.barakat.core.designsystem.component.RowTone
 import kg.barakat.core.designsystem.component.Stepper
 import kg.barakat.core.designsystem.component.cardShadow
 import kg.barakat.core.designsystem.format.qtyText
-import kg.barakat.core.designsystem.resources.Res as DesignRes
 import kg.barakat.core.designsystem.resources.ic_package
 import kg.barakat.core.model.StockComponent
 import kg.barakat.core.ui.item.purchaseUnitName
 import org.jetbrains.compose.resources.vectorResource
+import kg.barakat.core.designsystem.resources.Res as DesignRes
 
 @Composable
-internal fun ActiveRecipeRow(
+fun ActiveRecipeRow(
     row: RecipeRow,
     onIncrement: () -> Unit,
     onDecrement: () -> Unit,
@@ -70,7 +70,7 @@ internal fun ActiveRecipeRow(
 }
 
 @Composable
-internal fun RecipeRowItem(row: RecipeRow, onClick: () -> Unit) {
+fun RecipeRowItem(row: RecipeRow, onClick: () -> Unit) {
     OperationRow(
         icon = vectorResource(DesignRes.drawable.ic_package),
         tone = RowTone.Neutral,

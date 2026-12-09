@@ -20,4 +20,14 @@
     <string name="kind_goods">Товар</string>
     <string name="kind_raw">Хомашё</string>
     <string name="item_save_error">Сақлаб бўлмади. Интернетни текширинг ва қайта уриниб кўринг</string>
+    <string name="kind_product">Маҳсулот</string>
+    <string name="product_name">Номи</string>
+    <string name="product_placeholder">Нон</string>
+    <string name="product_price">1 дона чакана нархи</string>
+    <string name="product_hint">1 донага қанча хомашё кетади? Шунда у омбордан ўзи ҳисобдан чиқарилади.</string>
+    <string name="product_empty">Омборда хомашё йўқ. Аввал хомашё қўшинг.</string>
+    <string name="product_cost">1 дона таннархи</string>
+    <string name="product_cost_value">%1$s сом</string>
+    <string name="product_cancel">Бекор қилиш</string>
+    <string name="product_save">Сақлаш</string>
 </resources>

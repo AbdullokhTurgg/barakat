@@ -11,6 +11,7 @@ internal data class OwnerHomeUiState(
     val today: LocalDate? = null,
     val summary: DaySummary? = null,
     val changeVsYesterdayPercent: Long? = null,
+    val canProduce: Boolean = false,
     val hasError: Boolean = false,
 )
 
@@ -18,5 +19,6 @@ internal sealed interface OwnerHomeAction {
     data object Refresh : OwnerHomeAction
     data object ProfitDetails : OwnerHomeAction
     data object NewSale : OwnerHomeAction
+    data object Production : OwnerHomeAction
     data object Settings : OwnerHomeAction
 }

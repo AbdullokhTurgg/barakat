@@ -47,3 +47,26 @@ internal data class SaleItemDto(
         const val COLUMNS = "id, name, base_unit, sale_unit_size, retail_price, wholesale_price"
     }
 }
+
+@Serializable
+internal data class ProductionItemDto(
+    val id: String,
+    val name: String,
+    @SerialName("base_unit") val baseUnit: String,
+    @Serializable(DecimalString::class)
+    @SerialName("sale_unit_size") val saleUnitSize: String,
+    @Serializable(DecimalString::class)
+    @SerialName("recipe_yield") val recipeYield: String,
+    @SerialName("recipe_lines") val recipe: List<Line>,
+) {
+    @Serializable
+    data class Line(
+        @SerialName("component_id") val componentId: String,
+        @Serializable(DecimalString::class) val qty: String,
+    )
+
+    companion object {
+        const val COLUMNS = "id, name, base_unit, sale_unit_size, recipe_yield, " +
+            "recipe_lines!recipe_lines_item_id_fkey(component_id, qty)"
+    }
+}

@@ -7,9 +7,12 @@ import kg.barakat.core.data.item.ItemRepository
 import kg.barakat.core.model.BaseUnit
 import kg.barakat.core.model.NewRecipeItem
 import kg.barakat.core.model.Qty
-import kg.barakat.core.model.RecipeLine
 import kg.barakat.core.navigation.Navigator
 import kg.barakat.core.navigation.OnboardingRoute
+import kg.barakat.core.ui.recipe.RecipeRow
+import kg.barakat.core.ui.recipe.stepDown
+import kg.barakat.core.ui.recipe.stepUp
+import kg.barakat.core.ui.recipe.toRecipeLines
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -79,9 +82,7 @@ internal class RecipeViewModel(
             name = current.name,
             kind = mode.itemKind,
             retailPrice = current.retailPrice.toMoneyOrNull(),
-            lines = current.rows
-                .filter { it.qty.isPositive }
-                .map { RecipeLine(it.component.id, it.qty) },
+            lines = current.rows.toRecipeLines(),
         )
         mutableState.update { it.copy(isSaving = true, hasError = false) }
         viewModelScope.launch {

@@ -22,4 +22,14 @@
     <string name="kind_goods">Товар</string>
     <string name="kind_raw">Сырьё</string>
     <string name="item_save_error">Не получилось сохранить. Проверьте интернет и попробуйте ещё раз</string>
+    <string name="kind_product">Продукция</string>
+    <string name="product_name">Название</string>
+    <string name="product_placeholder">Хлеб</string>
+    <string name="product_price">Цена в розницу за 1 шт</string>
+    <string name="product_hint">Сколько сырья уходит на 1 шт? Тогда оно будет списываться со склада само.</string>
+    <string name="product_empty">На складе нет сырья. Сначала добавьте сырьё.</string>
+    <string name="product_cost">Себестоимость 1 шт</string>
+    <string name="product_cost_value">%1$s сом</string>
+    <string name="product_cancel">Отмена</string>
+    <string name="product_save">Сохранить</string>
 </resources>

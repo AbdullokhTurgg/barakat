@@ -3,13 +3,9 @@ package kg.barakat.feature.onboarding.recipe
 import androidx.compose.runtime.Immutable
 import kg.barakat.core.common.format.toMoneyOrNull
 import kg.barakat.core.model.Money
-import kg.barakat.core.model.Qty
-import kg.barakat.core.model.StockComponent
+import kg.barakat.core.ui.recipe.RecipeRow
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
-
-@Immutable
-internal data class RecipeRow(val component: StockComponent, val qty: Qty = Qty.Zero)
 
 @Immutable
 internal data class RecipeUiState(

@@ -20,6 +20,8 @@ import kg.barakat.core.designsystem.Barakat
 import kg.barakat.core.designsystem.BarakatColors
 import kg.barakat.core.designsystem.BarakatTheme
 import kg.barakat.core.designsystem.component.BarakatButton
+import kg.barakat.core.designsystem.component.BarakatButtonStyle
+import kg.barakat.core.designsystem.resources.ic_flame
 import kg.barakat.core.designsystem.resources.ic_plus
 import kg.barakat.core.model.DaySummary
 import kg.barakat.core.model.Money
@@ -27,6 +29,7 @@ import kg.barakat.feature.home.resources.Res
 import kg.barakat.feature.home.resources.home_empty
 import kg.barakat.feature.home.resources.home_load_error
 import kg.barakat.feature.home.resources.home_new_sale
+import kg.barakat.feature.home.resources.home_production
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
 import org.koin.compose.viewmodel.koinViewModel
@@ -69,6 +72,17 @@ internal fun OwnerHomeScreen(state: OwnerHomeUiState, onAction: (OwnerHomeAction
                 if (summary.salesCount == 0) HomeHint(stringResource(Res.string.home_empty))
             }
             if (state.hasError) HomeHint(stringResource(Res.string.home_load_error))
+        }
+        if (state.canProduce) {
+            BarakatButton(
+                text = stringResource(Res.string.home_production),
+                style = BarakatButtonStyle.Secondary,
+                icon = vectorResource(DesignRes.drawable.ic_flame),
+                onClick = { onAction(OwnerHomeAction.Production) },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = Barakat.spacing.s4, vertical = Barakat.spacing.s1),
+            )
         }
         BarakatButton(
             text = stringResource(Res.string.home_new_sale),
